@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">검사</string>
+    <string name="nav_history">기록</string>
+    <string name="nav_settings">가족 및 AI</string>
+
+    <string name="home_greeting">이 메시지는 안전한가요?</string>
+    <string name="verdict_red_title">사기 위험 높음 — 즉시 멈추세요</string>
+    <string name="verdict_yellow_title">각별한 주의가 필요합니다</string>
+    <string name="verdict_green_title">뚜렷한 징후가 없습니다</string>
+</resources>

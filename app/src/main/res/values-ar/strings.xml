@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">فحص</string>
+    <string name="nav_history">السجل</string>
+    <string name="nav_settings">العائلة والذكاء الاصطناعي</string>
+
+    <string name="home_greeting">هل هذه الرسالة آمنة؟</string>
+    <string name="verdict_red_title">احتيال محتمل — توقف فوراً</string>
+    <string name="verdict_yellow_title">توخَ الحذر الشديد</string>
+    <string name="verdict_green_title">لا توجد علامات واضحة</string>
+</resources>

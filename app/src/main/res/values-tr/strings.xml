@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">Kontrol Et</string>
+    <string name="nav_history">Geçmiş</string>
+    <string name="nav_settings">Aile ve Yapay Zeka</string>
+
+    <string name="home_greeting">Bu mesaj güvenli mi?</string>
+    <string name="verdict_red_title">Muhtemel Dolandırıcılık — Durun</string>
+    <string name="verdict_yellow_title">Çok Dikkatli Olun</string>
+    <string name="verdict_green_title">Belirgin Bir Belirti Yok</string>
+</resources>

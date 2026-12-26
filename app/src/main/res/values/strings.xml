@@ -1,0 +1,448 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="share_target_label">Check for Scam</string>
+
+    <!-- Navigation -->
+    <string name="nav_check">Check</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Family &amp; AI</string>
+
+    <!-- Home screen -->
+    <string name="home_greeting">Is this message safe?</string>
+    <string name="home_subtitle">Pick a screenshot or paste text to spot scams and fake links.</string>
+    <string name="home_pick_screenshot">Check Screenshot</string>
+    <string name="home_pick_subtitle">Pick 1–3 chat photos — no storage permission needed</string>
+    <string name="home_pick_short_sub">1–3 chat photos</string>
+    <string name="home_scan_camera">Scan Camera</string>
+    <string name="home_scan_camera_sub">Paper mail, QR &amp; screens</string>
+    <string name="camera_unavailable_toast">Camera unavailable — pick a screenshot instead.</string>
+    <string name="home_paste_title">Or paste text / link</string>
+    <string name="home_paste_placeholder">Paste SMS, WhatsApp text, or link…</string>
+    <string name="home_analyze_text">Check Text</string>
+    <string name="home_paste_clipboard">Paste</string>
+    <string name="home_try_sample_label">Try an example</string>
+    <string name="home_sample_courier">Delivery Fee SMS</string>
+    <string name="home_sample_bank">Urgent Bank OTP</string>
+    <string name="home_sample_buyer">Marketplace Buyer</string>
+    <string name="home_tip_title">Quick Share Tip</string>
+    <string name="home_tip_body">Share any screenshot to ScamCheck for instant checks.</string>
+    <string name="home_zero_login_badge">No login • Private on-device check</string>
+    <string name="home_hero_desc">Protective shield inspecting a message</string>
+    <string name="home_active_mode_desc">Active check mode</string>
+    <string name="home_dismiss_clipboard_desc">Dismiss clipboard tip</string>
+    <string name="home_paste_clipboard_desc">Paste from clipboard</string>
+    <string name="home_clear_text_desc">Clear text</string>
+    <string name="clipboard_empty_toast">No copied text found in clipboard.</string>
+
+    <!-- Loading states -->
+    <string name="analyzing_title">Checking message…</string>
+    <string name="analyzing_ocr">Reading text, links, and QR codes locally…</string>
+    <string name="analyzing_links">Tracing shortened links safely without loading pages…</string>
+    <string name="analyzing_ai">Checking deeper scam clues with AI…</string>
+    <string name="analyzing_fallback">Primary AI slow — switching to backup check…</string>
+
+    <!-- Verdict labels -->
+    <string name="verdict_red_title">Likely a Scam — Stop</string>
+    <string name="verdict_red_subtitle">Do not click links, call back, or send money or codes.</string>
+    <string name="verdict_yellow_title">Be Very Careful</string>
+    <string name="verdict_yellow_subtitle">Warning signs found. Verify independently first.</string>
+    <string name="verdict_green_title">No Obvious Scam Signs</string>
+    <string name="verdict_green_subtitle">Still be careful — never share PINs or one-time codes.</string>
+
+    <!-- Verdict actions -->
+    <string name="action_read_aloud">Read Aloud</string>
+    <string name="action_stop_reading">Stop</string>
+    <string name="action_ask_family_default">Send to Family</string>
+    <string name="action_ask_family_named">Send to %1$s</string>
+    <string name="action_retry_ai">Try AI Again</string>
+    <string name="action_switch_privacy_ai">Retry Redacted Text</string>
+    <string name="action_copy_prompt">Copy Prompt</string>
+    <string name="action_report_ai">Report Result</string>
+    <string name="action_new_check">New Check</string>
+    <string name="action_back">Back</string>
+    <string name="action_dismiss">Close</string>
+
+    <!-- Verdict sections -->
+    <string name="section_why">Why we flagged this</string>
+    <string name="section_next_steps">What to do next</string>
+    <string name="section_links_qr">Links &amp; QR codes</string>
+    <string name="verdict_revealed_destination_label">Hidden Destination</string>
+    <string name="section_extracted_text">Message text</string>
+    <string name="section_privacy_note">Sensitive numbers masked before cloud check</string>
+    <string name="section_ai_notice">On-device instant scan</string>
+    <string name="disclaimer_footer">Checks can make mistakes. Always verify urgent money requests via an official app or card number.</string>
+    <string name="verdict_whatsapp_missing_toast">WhatsApp not installed — opening share menu.</string>
+    <string name="verdict_whatsapp_failed_toast">Could not open WhatsApp — try SMS or Share.</string>
+    <string name="verdict_sms_missing_toast">No SMS app found — opening share menu.</string>
+    <string name="verdict_prompt_copied_toast">Scam-check prompt copied.</string>
+    <string name="verdict_prompt_label" translatable="false">ScamCheck Prompt</string>
+    <string name="verdict_no_text_found">No text found.</string>
+    <string name="verdict_expand_desc">Expand</string>
+    <string name="verdict_collapse_desc">Collapse</string>
+    <string name="verdict_expand_recovery_desc">Expand recovery steps</string>
+    <string name="verdict_collapse_recovery_desc">Collapse recovery steps</string>
+    <string name="verdict_checked_screenshot_desc">Checked screenshot</string>
+    <string name="verdict_qr_icon_desc">QR code</string>
+    <string name="verdict_link_icon_desc">Link</string>
+    <string name="verdict_error_details">Details: %1$s</string>
+
+    <!-- Engine sources -->
+    <string name="source_cloud_vision_primary">Cloud AI Vision</string>
+    <string name="source_cloud_vision_backup">Backup AI Vision</string>
+    <string name="source_cloud_text_redacted">Cloud AI (Redacted)</string>
+    <string name="source_cloud_text_backup">Backup AI (Text)</string>
+    <string name="source_offline_rules">On-Device Scan</string>
+
+    <!-- Report dialog -->
+    <string name="report_dialog_title">Flag This Result</string>
+    <string name="report_dialog_body">Tell us what looked wrong about this verdict:</string>
+    <string name="report_reason_missed_scam">Missed a scam</string>
+    <string name="report_reason_false_alarm">False alarm</string>
+    <string name="report_reason_offensive">Confusing wording</string>
+    <string name="report_reason_link_error">Wrong link / QR read</string>
+    <string name="report_note_label">Optional note</string>
+    <string name="report_submit">Save Report</string>
+    <string name="report_saved_toast">Report saved on this device.</string>
+
+    <!-- History -->
+    <string name="history_title">Past Checks</string>
+    <string name="history_empty_title">No checks yet</string>
+    <string name="history_empty_body">Messages and screenshots you check stay privately on this phone.</string>
+    <string name="history_clear_all">Clear All</string>
+    <string name="history_clear_confirm_title">Clear saved checks?</string>
+    <string name="history_clear_confirm_body">This removes your local check history from this device.</string>
+    <string name="history_delete">Delete</string>
+    <string name="history_clear_search_desc">Clear search</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Family &amp; AI</string>
+    <string name="settings_family_section">Trusted Family Contact</string>
+    <string name="settings_family_desc">Add someone you trust for one-tap WhatsApp and SMS double-checks.</string>
+    <string name="settings_family_name">Name (e.g., David)</string>
+    <string name="settings_family_phone">Phone / WhatsApp (optional)</string>
+    <string name="settings_save_contact">Save Contact</string>
+    <string name="settings_ai_section">AI &amp; Privacy Mode</string>
+    <string name="settings_mode_auto">Auto (Recommended)</string>
+    <string name="settings_mode_auto_desc">Instant on-device check first, then cloud AI with backup model.</string>
+    <string name="settings_mode_privacy">Privacy Mode (Redacted Text)</string>
+    <string name="settings_mode_privacy_desc">Never uploads images. Masks sensitive numbers locally before text AI check.</string>
+    <string name="settings_mode_offline">Offline Only (On-Device)</string>
+    <string name="settings_mode_offline_desc">Never sends data online. Uses local OCR, QR, and scam rules only.</string>
+    <string name="settings_pii_toggle">Mask sensitive numbers</string>
+    <string name="settings_pii_desc">Hides cards, OTPs, emails, and phones before cloud AI checks.</string>
+    <string name="settings_region_section">Local Scam Region</string>
+    <string name="settings_region_desc">Tailors checks to local banks, couriers, and common scams.</string>
+    <string name="settings_speech_section">Voice Readout</string>
+    <string name="settings_slow_speech">Slower, clearer speech</string>
+    <string name="settings_language_section">App &amp; Voice Language</string>
+    <string name="settings_language_desc">Uses phone language automatically or sets your preferred language.</string>
+    <string name="settings_run_setup_again">Run Setup Wizard Again</string>
+    <string name="settings_saved_toast">Settings saved</string>
+
+    <!-- Direct family escalation -->
+    <string name="action_whatsapp_family">WhatsApp %1$s</string>
+    <string name="action_whatsapp_default">WhatsApp Family</string>
+    <string name="action_sms_family">Text %1$s</string>
+    <string name="action_sms_default">Text Family</string>
+    <string name="action_more_share">Share Screenshot</string>
+
+    <!-- 2-Step Parent Setup Wizard -->
+    <string name="setup_step_one_label">Step 1 of 2</string>
+    <string name="setup_step_two_label">Step 2 of 2</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_step_one_title">Setting up for a parent?</string>
+    <string name="setup_step_one_body">Save a trusted contact for big one-tap WhatsApp and SMS buttons on every verdict.</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_back">Back</string>
+    <string name="setup_step_two_title">Language &amp; region</string>
+    <string name="setup_step_two_body">Pick language and region for verdicts and voice readout. Change anytime.</string>
+    <string name="setup_finish">Finish Setup</string>
+    <string name="setup_finish_try">Finish &amp; Try Example</string>
+    <string name="setup_phone_hint">Include country code for WhatsApp (e.g., +1 555 234 5678)</string>
+    <string name="setup_preview_named">Verdict preview: buttons for “WhatsApp %1$s” and “Text %1$s”.</string>
+    <string name="setup_preview_blank">Verdict preview: leave blank for now or add someone later in Family &amp; AI.</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_check_screenshot">Screenshot</string>
+    <string name="shortcut_check_screenshot_long">Check Screenshot</string>
+    <string name="shortcut_check_clipboard">Clipboard</string>
+    <string name="shortcut_check_clipboard_long">Check Copied Text</string>
+    <string name="shortcut_family_settings">Family Setup</string>
+    <string name="shortcut_family_settings_long">Open Family &amp; AI</string>
+
+    <!-- Clipboard Quick Check -->
+    <string name="clipboard_card_title">Copied text ready</string>
+    <string name="clipboard_card_subtitle">Check copied message for scam clues.</string>
+    <string name="clipboard_card_action">Check Now</string>
+
+    <!-- Inline Highlight & Recovery -->
+    <string name="clues_highlight_legend">Red = high-risk  •  Amber = caution</string>
+    <string name="recovery_card_title">Already clicked or paid?</string>
+    <string name="recovery_card_subtitle">Stay calm — follow these steps right now.</string>
+    <string name="recovery_call_family">Call %1$s Now</string>
+    <string name="recovery_call_family_default">Call Family Now</string>
+
+    <!-- History filters -->
+    <string name="history_search_placeholder">Search checks…</string>
+    <string name="history_filter_empty">No matching checks found.</string>
+    <string name="history_filter_all">All (%1$d)</string>
+    <string name="history_filter_red">Red (%1$d)</string>
+    <string name="history_filter_yellow">Yellow (%1$d)</string>
+    <string name="history_filter_green">Green (%1$d)</string>
+    <string name="history_show_all">Show All</string>
+
+    <!-- Extra localized chrome -->
+    <string name="verdict_screen_title">Check Result</string>
+    <string name="verdict_badge_red">RED • HIGH RISK</string>
+    <string name="verdict_badge_yellow">YELLOW • CAUTION</string>
+    <string name="verdict_badge_green">GREEN • STILL CHECK</string>
+    <string name="verdict_double_check_named">Double-check with %1$s</string>
+    <string name="verdict_double_check_default">Ask trusted family</string>
+    <string name="verdict_ai_unreachable_title">AI Unreachable — Offline Check Ready</string>
+    <string name="verdict_redacted_text_ai">Redacted AI</string>
+    <string name="verdict_modes_button">Modes</string>
+    <string name="verdict_flagged_button">Flagged</string>
+    <string name="verdict_masked_copy">Masked</string>
+    <string name="verdict_original_copy">Original</string>
+    <string name="verdict_highlights_count">%1$d clue(s) highlighted</string>
+    <string name="verdict_pii_masked_count">%1$d sensitive item(s) masked</string>
+    <string name="home_setup_family_shortcut">Set trusted contact</string>
+    <string name="home_mode_privacy">Privacy</string>
+    <string name="home_mode_offline">Offline</string>
+    <string name="settings_detected_language">Phone language: %1$s</string>
+    <string name="settings_privacy_pledge">Privacy-first: No login, no ads, zero storage permissions. History stays on this device.</string>
+
+    <!-- Auto-read warnings -->
+    <string name="settings_auto_read_title">Auto-read Red &amp; Yellow alerts</string>
+    <string name="settings_auto_read_desc">Speaks warning verdicts aloud automatically.</string>
+
+    <!-- 5-Card Scam Guide -->
+    <string name="guide_entry_title">5-Second Scam Guide</string>
+    <string name="guide_entry_subtitle">5 calm cards explaining top scammer tricks.</string>
+    <string name="guide_open_button">Open Scam Guide</string>
+    <string name="guide_screen_title">5-Second Scam Guide</string>
+    <string name="guide_screen_subtitle">Pause if you spot these 5 signs — real companies never rush you.</string>
+    <string name="guide_read_all">Read Guide Aloud</string>
+    <string name="guide_card_1_title">1. Rush &amp; Fear</string>
+    <string name="guide_card_1_body">Scammers say “Act in 30 minutes!” Real banks and couriers give you time to verify safely.</string>
+    <string name="guide_card_2_title">2. Asking for OTP / PIN</string>
+    <string name="guide_card_2_body">Never share 6-digit codes, passwords, or CVVs — not even with bank or police callers.</string>
+    <string name="guide_card_3_title">3. Strange or Short Links</string>
+    <string name="guide_card_3_body">Beware bit.ly links or odd domains like .top/.xyz. Open the official app yourself.</string>
+    <string name="guide_card_4_title">4. Small Fees or Gift Cards</string>
+    <string name="guide_card_4_body">Beware tiny parcel fees, release fees, gift cards, or crypto payment requests.</string>
+    <string name="guide_card_5_title">5. Remote Apps &amp; “New Number”</string>
+    <string name="guide_card_5_body">Never install AnyDesk for strangers. If family texts from a “new number”, call their old number first.</string>
+    <string name="guide_remember_footer">Golden rule: Always hang up, pause, and check with trusted family first.</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_label">ScamCheck Quick Check</string>
+    <string name="widget_description">One-tap Screenshot or Clipboard scam check.</string>
+    <string name="widget_tagline">One-tap safety check</string>
+    <string name="widget_btn_screenshot">Screenshot</string>
+    <string name="widget_btn_clipboard">Clipboard</string>
+    <string name="widget_screenshot_desc">Check screenshot for scams</string>
+    <string name="widget_clipboard_desc">Check copied text for scams</string>
+
+    <!-- Official Safe Hotlines -->
+    <string name="hotlines_home_title">Safe Hotlines</string>
+    <string name="hotlines_home_subtitle">Official fraud and bank lines — never call numbers inside suspicious texts.</string>
+    <string name="hotlines_recovery_button">Official Fraud &amp; Bank Lines</string>
+    <string name="hotlines_sheet_title">Official Safe Hotlines</string>
+    <string name="hotlines_sheet_subtitle">Pick your country for verified fraud or emergency lines.</string>
+    <string name="hotlines_bank_card_tip">Tip: Always call the number on the back of your bank card or open your real banking app.</string>
+    <string name="hotlines_action_call">Call %1$s</string>
+    <string name="hotlines_action_open">Open Official Portal</string>
+    <string name="hotlines_footer_note">Beware paid “money recovery” ads or promises — those are secondary scams.</string>
+
+    <!-- Quick Phone Call Check -->
+    <string name="call_home_title">Check a Phone Call</string>
+    <string name="call_home_subtitle">Tap what a caller asked for to spot voice scams.</string>
+    <string name="call_sheet_title">Phone Call Check</string>
+    <string name="call_sheet_subtitle">Hang up first if pressured, then check below.</string>
+    <string name="call_sheet_tip">Real police, tax offices, and banks never ask for “safe account” transfers or OTP codes on a call.</string>
+    <string name="call_number_label">Caller number or name (optional)</string>
+    <string name="call_number_hint">e.g., +1… or Unknown</string>
+    <string name="call_tactics_label">What did the caller say?</string>
+    <string name="call_notes_label">Other details (optional)</string>
+    <string name="call_notes_hint">Type or speak what they asked…</string>
+    <string name="call_voice_button">Speak</string>
+    <string name="call_submit_button">Check Call</string>
+    <string name="tactic_police_gov">Claimed Police / Gov</string>
+    <string name="tactic_bank_locked">Claimed Bank / Locked Card</string>
+    <string name="tactic_otp_pin">Asked OTP / PIN / Password</string>
+    <string name="tactic_safe_account">Move to “safe account”</string>
+    <string name="tactic_remote_video">Install app / video ID check</string>
+    <string name="tactic_stay_secret">Don\'t hang up / tell family</string>
+
+    <!-- Pin Widget & Comfort Display -->
+    <string name="pin_widget_title">Home Widget</string>
+    <string name="pin_widget_subtitle">Add the 2-button Screenshot &amp; Clipboard widget to Home.</string>
+    <string name="pin_widget_button">Pin Widget</string>
+    <string name="pin_widget_requested_toast">Follow your screen prompt to place the widget.</string>
+    <string name="pin_widget_manual_toast">Long-press Home screen → Widgets → ScamCheck.</string>
+    <string name="settings_comfort_section">Display &amp; Comfort</string>
+    <string name="settings_comfort_title">Large text &amp; high contrast</string>
+    <string name="settings_comfort_desc">Bigger buttons, clearer contrast, easier reading.</string>
+
+    <!-- Backup Family Contact & Weekly Summary -->
+    <string name="settings_backup_family_header">Backup Contact (optional)</string>
+    <string name="settings_backup_family_name">Backup Name (e.g., Sarah)</string>
+    <string name="settings_backup_family_phone">Backup Phone / WhatsApp</string>
+    <string name="verdict_contact_primary">Primary: %1$s</string>
+    <string name="verdict_contact_backup">Backup: %1$s</string>
+    <string name="verdict_contact_primary_fallback">Primary</string>
+    <string name="verdict_contact_backup_fallback">Backup</string>
+    <string name="weekly_summary_title">7-Day Check-In</string>
+    <string name="weekly_summary_counts">%1$d checked • %2$d Red • %3$d Yellow • %4$d Green</string>
+    <string name="weekly_summary_privacy">Counts only — no private text or screenshots shared.</string>
+    <string name="weekly_summary_share_button">Share Check-In</string>
+
+    <!-- Practice Quiz in Scam Guide -->
+    <string name="guide_tab_signs">5 Warning Signs</string>
+    <string name="guide_tab_quiz">Practice (5)</string>
+    <string name="quiz_progress">Card %1$d of %2$d</string>
+    <string name="quiz_prompt_header">Safe or likely a scam?</string>
+    <string name="quiz_read_question">Read Card Aloud</string>
+    <string name="quiz_choice_safe">Looks Safe</string>
+    <string name="quiz_choice_scam">Likely Scam</string>
+    <string name="quiz_feedback_good_spot">Good spot!</string>
+    <string name="quiz_feedback_careful">Gentle tip:</string>
+    <string name="quiz_next_button">Next Card</string>
+    <string name="quiz_finish_button">See Summary</string>
+    <string name="quiz_done_title">Practice Complete!</string>
+    <string name="quiz_done_score">You spotted %1$d of %2$d cards.</string>
+    <string name="quiz_done_subtitle">Every pause to verify protects your savings.</string>
+    <string name="quiz_restart_button">Practice Again</string>
+
+    <!-- Trusted Safe List -->
+    <string name="safe_list_title">My Safe List</string>
+    <string name="safe_list_subtitle">Save official banks, clinics, or trusted numbers.</string>
+    <string name="safe_list_input_label">Site or phone (e.g., chase.com)</string>
+    <string name="safe_list_add_button">Add</string>
+    <string name="safe_list_empty">No Safe List items yet.</string>
+    <string name="safe_list_added_toast">Added to Safe List</string>
+    <string name="safe_list_hard_rule_note">Safety guard: ScamCheck still warns if a message asks for OTPs, AnyDesk, or fake links.</string>
+    <string name="safe_list_remove_desc">Remove %1$s from Safe List</string>
+
+    <!-- Guardian Lock PIN -->
+    <string name="guardian_lock_title">Guardian PIN</string>
+    <string name="guardian_lock_status_on">ON</string>
+    <string name="guardian_lock_status_off">OFF</string>
+    <string name="guardian_lock_subtitle">Optional 4-digit PIN protecting contacts, Safe List, and AI settings.</string>
+    <string name="guardian_set_pin_button">Set 4-Digit PIN</string>
+    <string name="guardian_change_pin_button">Change PIN</string>
+    <string name="guardian_remove_pin_button">Turn Off Lock</string>
+    <string name="guardian_dialog_set_title">Set Guardian PIN</string>
+    <string name="guardian_dialog_change_title">Change Guardian PIN</string>
+    <string name="guardian_pin_label">4-digit PIN</string>
+    <string name="guardian_pin_confirm_label">Confirm 4-digit PIN</string>
+    <string name="guardian_pin_error_digits">Enter exactly 4 digits.</string>
+    <string name="guardian_pin_error_mismatch">PINs do not match.</string>
+    <string name="guardian_save_pin">Save PIN</string>
+    <string name="guardian_pin_enabled_toast">Guardian PIN enabled</string>
+    <string name="guardian_pin_disabled_toast">Guardian PIN turned off</string>
+    <string name="guardian_gate_title">Settings Locked</string>
+    <string name="guardian_gate_subtitle">Enter 4-digit Guardian PIN to edit contacts, Safe List, or AI options.</string>
+    <string name="guardian_unlock_button">Unlock</string>
+    <string name="guardian_wrong_pin">Wrong PIN. Try again or reset below.</string>
+    <string name="guardian_forgot_pin_button">Forgot PIN? Reset via Family Phone</string>
+    <string name="guardian_open_guide_button">Open Scam Guide &amp; Practice</string>
+    <string name="guardian_reset_title">Reset Guardian PIN</string>
+    <string name="guardian_reset_phone_body">Enter the last 4 digits of your saved family phone number.</string>
+    <string name="guardian_reset_last4_label">Last 4 digits</string>
+    <string name="guardian_reset_no_phone_body">No family phone with 4+ digits saved. You can reset now.</string>
+    <string name="guardian_reset_wrong_last4">Digits did not match your saved family phone.</string>
+    <string name="guardian_reset_confirm_button">Reset Lock</string>
+    <string name="guardian_reset_success_toast">PIN reset — Settings unlocked</string>
+
+    <!-- Home Scam Guide Shortcut & Verdict Trust Link -->
+    <string name="home_guide_title">Scam Guide &amp; Practice</string>
+    <string name="home_guide_subtitle">5 warning signs and 5 practice cards.</string>
+    <string name="verdict_trust_link_button">Trust %1$s</string>
+    <string name="verdict_trusted_badge">In Safe List</string>
+    <string name="verdict_qr_label">QR CODE</string>
+    <string name="verdict_link_label">LINK</string>
+
+    <!-- Compact Home 2-Column Tool Grid -->
+    <string name="home_grid_call_title">Call Check</string>
+    <string name="home_grid_call_sub">Spot fake bank or police callers</string>
+    <string name="home_grid_hotlines_title">Safe Hotlines</string>
+    <string name="home_grid_hotlines_sub">Official bank &amp; fraud numbers</string>
+    <string name="home_grid_guide_title">Scam Guide</string>
+    <string name="home_grid_guide_sub">5 signs &amp; calm practice</string>
+    <string name="home_grid_family_title">Trusted Family</string>
+    <string name="home_grid_family_sub">1-tap WhatsApp &amp; SMS</string>
+    <string name="home_grid_tip_title">Quick Share</string>
+    <string name="home_grid_tip_sub">Share 1–3 photos straight here</string>
+
+    <!-- Safe Reply Scripts & Verdict Follow-Up -->
+    <string name="safe_reply_title">Safe Replies</string>
+    <string name="safe_reply_subtitle">Tap to copy a calm refusal — never share codes.</string>
+    <string name="safe_reply_copy_action">Copy</string>
+    <string name="safe_reply_copied_toast">Safe reply copied</string>
+    <string name="followup_title">Ask a Follow-Up</string>
+    <string name="followup_subtitle">Tap a question or type your own.</string>
+    <string name="followup_input_hint">e.g., What if I already replied?</string>
+    <string name="followup_ask_button">Ask</string>
+    <string name="followup_read_answer">Read Answer</string>
+
+    <!-- Zero-Permission Phone Contact Picker -->
+    <string name="pick_from_contacts">Pick from Contacts</string>
+    <string name="pick_contact_loaded_toast">Loaded %1$s</string>
+    <string name="pick_contact_failed_toast">Could not read number — type it manually.</string>
+
+    <!-- Repeat Scammer Memory & History Insights -->
+    <string name="repeat_banner_title_red">Seen Before — Flagged RED</string>
+    <string name="repeat_banner_title_yellow">Seen Before — Flagged Caution</string>
+    <string name="repeat_banner_matched">Matched: %1$s</string>
+    <string name="repeat_banner_meta">Seen %1$d time(s) • Last: %2$s</string>
+    <string name="history_insights_title">Protection Insights</string>
+    <string name="history_insights_stopped">%1$d risky check(s) spotted out of %2$d</string>
+    <string name="history_insights_top_type">Top risk: %1$s</string>
+    <string name="history_insights_repeats">%1$d repeat link(s) or phone(s)</string>
+    <string name="history_repeat_badge">REPEAT</string>
+
+    <!-- Auto Suggestions & Activity Log -->
+    <string name="suggestion_update_title">ScamCheck Update Ready</string>
+    <string name="suggestion_update_body">Version v%1$d is available on Google Play with the latest scam protection updates.</string>
+    <string name="suggestion_update_accept">Update Now</string>
+    <string name="suggestion_rate_title">Helpful so far?</string>
+    <string name="suggestion_rate_body">A quick rating helps other families find calm scam protection.</string>
+    <string name="suggestion_rate_accept">Rate App</string>
+    <string name="suggestion_share_title">Protect Loved Ones</string>
+    <string name="suggestion_share_body">Share ScamCheck with parents, relatives, or friends anytime.</string>
+    <string name="suggestion_share_accept">Share App</string>
+    <string name="suggestion_maybe_later">Maybe Later</string>
+    <string name="suggestion_never_ask">Don\'t ask again</string>
+
+    <string name="settings_growth_title">Updates, Sharing &amp; Activity</string>
+    <string name="settings_growth_subtitle">Share with family, rate on Play, check updates, or view your local log.</string>
+    <string name="settings_growth_stats">%1$d sessions • %2$d checks • %3$d events</string>
+    <string name="settings_share_app_button">Share App</string>
+    <string name="settings_rate_app_button">Rate App</string>
+    <string name="settings_check_updates_button">Check Updates</string>
+    <string name="settings_checking_updates">Checking…</string>
+    <string name="settings_view_activity_log">Recent Activity (%1$d)</string>
+    <string name="settings_hide_activity_log">Hide Log</string>
+    <string name="settings_clear_activity_log">Clear Log</string>
+    <string name="settings_activity_log_empty">No local events yet.</string>
+    <string name="settings_activity_log_cleared_toast">Activity log cleared.</string>
+    <string name="settings_update_available_toast">Update v%1$d ready — opening Play.</string>
+    <string name="settings_update_latest_toast">You have the latest version.</string>
+    <string name="settings_update_unavailable_toast">Play update status unavailable on this build.</string>
+    <string name="settings_rate_thanks_toast">Thanks for supporting ScamCheck!</string>
+
+    <!-- ViewModel & Share App Messages -->
+    <string name="vm_setup_complete_named">Setup complete — %1$s is ready for quick help.</string>
+    <string name="vm_setup_complete_default">Setup complete. Ready to check messages.</string>
+    <string name="vm_ocr_empty_error">Could not read those images. Please pick another photo.</string>
+    <string name="vm_enter_text_first">Paste a message or pick a screenshot first.</string>
+    <string name="vm_history_cleared">Local history cleared.</string>
+    <string name="vm_saved_contact_named">Saved %1$s as trusted contact.</string>
+    <string name="vm_saved_contact_default">Trusted contacts updated.</string>
+    <string name="vm_offline_mode_notice">Offline Only mode active — instant on-device OCR, QR, and scam rules used.</string>
+    <string name="vm_ai_unavailable_notice">Cloud AI unreachable — showing instant on-device risk check. You can retry or send to family.</string>
+    <string name="share_app_body">I use ScamCheck to inspect suspicious texts, phone calls, and screenshots privately without ads:\n%1$s</string>
+    <string name="share_app_chooser_title">Share ScamCheck</string>
+</resources>

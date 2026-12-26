@@ -1,0 +1,402 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="share_target_label">Kiểm tra lừa đảo</string>
+
+    <!-- Navigation -->
+    <string name="nav_check">Kiểm tra</string>
+    <string name="nav_history">Lịch sử</string>
+    <string name="nav_settings">Gia đình &amp; AI</string>
+
+    <!-- Home screen -->
+    <string name="home_greeting">Tin nhắn này có an toàn?</string>
+    <string name="home_subtitle">Chọn ảnh chụp màn hình hoặc dán nội dung để phát hiện lừa đảo, liên kết giả và chiêu trò hối thúc.</string>
+    <string name="home_pick_screenshot">Kiểm tra ảnh chụp</string>
+    <string name="home_pick_subtitle">Chọn 1–3 ảnh đoạn chat — riêng tư, không cần quyền bộ nhớ</string>
+    <string name="home_pick_short_sub">1–3 ảnh đoạn chat</string>
+    <string name="home_scan_camera">Quét Camera</string>
+    <string name="home_scan_camera_sub">Thư giấy, QR &amp; màn khác</string>
+    <string name="camera_unavailable_toast">Không mở được Camera trên thiết bị này — vui lòng chọn ảnh chụp.</string>
+    <string name="home_paste_title">Hoặc dán tin nhắn / liên kết</string>
+    <string name="home_paste_placeholder">Dán tin nhắn SMS, Zalo, WhatsApp, email hoặc liên kết…</string>
+    <string name="home_analyze_text">Kiểm tra nội dung này</string>
+    <string name="home_paste_clipboard">Dán</string>
+    <string name="home_try_sample_label">Thử một ví dụ thực tế</string>
+    <string name="home_sample_courier">SMS phí giao hàng</string>
+    <string name="home_sample_bank">Mã OTP ngân hàng giả</string>
+    <string name="home_sample_buyer">Người mua lừa đảo</string>
+    <string name="home_tip_title">Mẹo chia sẻ nhanh</string>
+    <string name="home_tip_body">Sau khi chụp màn hình, bấm Chia sẻ → Kiểm tra lừa đảo để xem kết quả ngay.</string>
+    <string name="home_zero_login_badge">Không cần tài khoản • Kiểm tra riêng tư trên máy</string>
+    <string name="home_hero_desc">Khiên bảo vệ đang kiểm tra một tin nhắn đáng ngờ</string>
+
+    <!-- Loading states -->
+    <string name="analyzing_title">Đang kiểm tra tin nhắn…</string>
+    <string name="analyzing_ocr">Đang đọc chữ, liên kết và mã QR trên điện thoại…</string>
+    <string name="analyzing_links">Đang kiểm tra đích đến thật của liên kết rút gọn…</string>
+    <string name="analyzing_ai">Đang nhờ AI phân tích sâu các dấu hiệu lừa đảo…</string>
+    <string name="analyzing_fallback">AI chính phản hồi chậm — đang chuyển sang kiểm tra dự phòng…</string>
+
+    <!-- Verdict labels -->
+    <string name="verdict_red_title">Có dấu hiệu lừa đảo — Dừng lại</string>
+    <string name="verdict_red_subtitle">Không bấm liên kết, không gọi lại, không gửi tiền hay mã OTP.</string>
+    <string name="verdict_yellow_title">Cần hết sức cẩn thận</string>
+    <string name="verdict_yellow_subtitle">Phát hiện dấu hiệu đáng ngờ. Hãy xác minh lại qua kênh chính thức.</string>
+    <string name="verdict_green_title">Chưa thấy dấu hiệu lừa đảo rõ ràng</string>
+    <string name="verdict_green_subtitle">Vẫn cần cẩn trọng — không bao giờ chia sẻ mật khẩu, mã PIN hay OTP.</string>
+
+    <!-- Verdict actions -->
+    <string name="action_read_aloud">Đọc to</string>
+    <string name="action_stop_reading">Dừng</string>
+    <string name="action_ask_family_default">Gửi người thân xem giúp</string>
+    <string name="action_ask_family_named">Gửi %1$s xem giúp</string>
+    <string name="action_retry_ai">Thử lại với AI</string>
+    <string name="action_switch_privacy_ai">Thử bằng chữ đã che số</string>
+    <string name="action_copy_prompt">Sao chép câu hỏi kiểm tra</string>
+    <string name="action_report_ai">Báo cáo kết quả sai</string>
+    <string name="action_new_check">Kiểm tra tin khác</string>
+    <string name="action_back">Quay lại</string>
+    <string name="action_dismiss">Đóng</string>
+
+    <!-- Verdict sections -->
+    <string name="section_why">Vì sao chúng tôi cảnh báo</string>
+    <string name="section_next_steps">Bạn nên làm gì tiếp theo</string>
+    <string name="section_links_qr">Liên kết &amp; mã QR phát hiện</string>
+    <string name="verdict_revealed_destination_label">Đích đến thực sự đã được mở rộng</string>
+    <string name="section_extracted_text">Nội dung đọc từ ảnh</string>
+    <string name="section_privacy_note">Đã che các số nhạy cảm trước khi gửi AI</string>
+    <string name="section_ai_notice">Đang dùng quét nhanh trên máy</string>
+    <string name="disclaimer_footer">AI và công cụ tự động có thể nhầm lẫn. Luôn tự xác minh yêu cầu chuyển tiền hoặc tài khoản qua số điện thoại/ứng dụng chính thức.</string>
+
+    <!-- Report dialog -->
+    <string name="report_dialog_title">Báo cáo kết quả này</string>
+    <string name="report_dialog_body">Giúp cải thiện độ chính xác. Điều gì chưa đúng với kết quả này?</string>
+    <string name="report_reason_missed_scam">Bỏ sót lừa đảo</string>
+    <string name="report_reason_false_alarm">Báo động nhầm</string>
+    <string name="report_reason_offensive">Câu chữ khó hiểu hoặc không phù hợp</string>
+    <string name="report_reason_link_error">Đọc sai liên kết hoặc mã QR</string>
+    <string name="report_submit">Lưu báo cáo</string>
+    <string name="report_saved_toast">Cảm ơn — báo cáo đã được lưu trên thiết bị này.</string>
+
+    <!-- History -->
+    <string name="history_title">Lịch sử kiểm tra</string>
+    <string name="history_empty_title">Chưa có kiểm tra nào</string>
+    <string name="history_empty_body">Tin nhắn và ảnh bạn kiểm tra chỉ được lưu riêng tư trên điện thoại này.</string>
+    <string name="history_clear_all">Xóa tất cả</string>
+    <string name="history_clear_confirm_title">Xóa toàn bộ lịch sử?</string>
+    <string name="history_clear_confirm_body">Thao tác này sẽ xóa toàn bộ các lần kiểm tra đã lưu trên máy.</string>
+    <string name="history_delete">Xóa</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Cài đặt Gia đình &amp; AI</string>
+    <string name="settings_family_section">Người thân tin cậy</string>
+    <string name="settings_family_desc">Lưu tên và số người thân để mỗi màn hình kết quả đều có nút gửi nhanh qua WhatsApp và SMS.</string>
+    <string name="settings_family_name">Tên (ví dụ: Minh, Con gái)</string>
+    <string name="settings_family_phone">Số điện thoại / WhatsApp (không bắt buộc)</string>
+    <string name="settings_save_contact">Lưu liên hệ</string>
+    <string name="settings_ai_section">AI &amp; Chế độ dự phòng</string>
+    <string name="settings_mode_auto">Tự động (Khuyên dùng)</string>
+    <string name="settings_mode_auto_desc">Quét nhanh trên máy trước, sau đó kiểm tra bằng AI kèm mô hình dự phòng tự động.</string>
+    <string name="settings_mode_privacy">Riêng tư (Chỉ gửi chữ đã che số)</string>
+    <string name="settings_mode_privacy_desc">Không gửi ảnh chụp lên mạng. Chỉ đọc chữ trên máy, che số thẻ/OTP/SĐT rồi mới nhờ AI kiểm tra.</string>
+    <string name="settings_mode_offline">Chỉ ngoại tuyến (Trên máy)</string>
+    <string name="settings_mode_offline_desc">Không gửi bất cứ dữ liệu nào lên mạng. Chỉ dùng OCR, QR, kiểm tra liên kết và quy tắc trên máy.</string>
+    <string name="settings_pii_toggle">Tự động che số nhạy cảm</string>
+    <string name="settings_pii_desc">Che số thẻ, mã OTP, email và số điện thoại trước khi gửi AI đám mây.</string>
+    <string name="settings_region_section">Khu vực lừa đảo phổ biến</string>
+    <string name="settings_region_desc">Giúp AI nhận diện chiêu trò ngân hàng, giao hàng, ví điện tử tại nơi bạn sống.</string>
+    <string name="settings_speech_section">Đọc kết quả bằng giọng nói</string>
+    <string name="settings_slow_speech">Đọc chậm và rõ hơn</string>
+    <string name="settings_language_section">Ngôn ngữ kết quả &amp; giọng đọc</string>
+    <string name="settings_language_desc">Tự động dùng ngôn ngữ điện thoại, hoặc chọn ngôn ngữ khác cho kết quả và đọc to.</string>
+    <string name="settings_run_setup_again">Mở lại hướng dẫn cài đặt cho bố mẹ</string>
+    <string name="settings_saved_toast">Đã lưu cài đặt</string>
+
+    <!-- Direct family escalation -->
+    <string name="action_whatsapp_family">WhatsApp %1$s</string>
+    <string name="action_whatsapp_default">WhatsApp người thân</string>
+    <string name="action_sms_family">Nhắn %1$s</string>
+    <string name="action_sms_default">Nhắn người thân</string>
+    <string name="action_more_share">Chia sẻ ảnh chụp</string>
+
+    <!-- 2-Step Parent Setup Wizard -->
+    <string name="setup_step_one_label">Bước 1 / 2</string>
+    <string name="setup_step_two_label">Bước 2 / 2</string>
+    <string name="setup_skip">Bỏ qua lúc này</string>
+    <string name="setup_step_one_title">Cài đặt giúp bố mẹ?</string>
+    <string name="setup_step_one_body">Lưu người thân tin cậy để mỗi kết quả đều có nút lớn gọi/nhắn WhatsApp và SMS ngay.</string>
+    <string name="setup_next">Tiếp theo</string>
+    <string name="setup_back">Quay lại</string>
+    <string name="setup_step_two_title">Ngôn ngữ &amp; khu vực</string>
+    <string name="setup_step_two_body">Chọn khu vực và ngôn ngữ hiển thị, đọc to. Bạn có thể đổi lại bất cứ lúc nào.</string>
+    <string name="setup_finish">Hoàn tất cài đặt</string>
+    <string name="setup_finish_try">Hoàn tất &amp; thử ví dụ</string>
+    <string name="setup_phone_hint">Thêm mã quốc gia cho WhatsApp (ví dụ: +84 912 345 678)</string>
+
+    <!-- App Shortcuts -->
+    <string name="shortcut_check_screenshot">Ảnh chụp</string>
+    <string name="shortcut_check_screenshot_long">Kiểm tra ảnh chụp màn hình</string>
+    <string name="shortcut_check_clipboard">Bộ nhớ tạm</string>
+    <string name="shortcut_check_clipboard_long">Kiểm tra chữ đã sao chép</string>
+    <string name="shortcut_family_settings">Gia đình</string>
+    <string name="shortcut_family_settings_long">Mở cài đặt Gia đình &amp; AI</string>
+
+    <!-- Clipboard Quick Check -->
+    <string name="clipboard_card_title">Có nội dung vừa sao chép</string>
+    <string name="clipboard_card_subtitle">Kiểm tra nhanh tin nhắn bạn vừa sao chép.</string>
+    <string name="clipboard_card_action">Kiểm tra</string>
+
+    <!-- Inline Highlight &amp; Recovery -->
+    <string name="clues_highlight_legend">Đỏ = dấu hiệu/liên kết nguy hiểm  •  Vàng = thúc ép/cần thận trọng</string>
+    <string name="recovery_card_title">Đã lỡ bấm, trả lời hoặc chuyển tiền?</string>
+    <string name="recovery_card_subtitle">Bình tĩnh — làm theo từng bước dưới đây ngay bây giờ.</string>
+    <string name="recovery_call_family">Gọi %1$s ngay</string>
+    <string name="recovery_call_family_default">Gọi người thân ngay</string>
+
+    <!-- History filters -->
+    <string name="history_search_placeholder">Tìm theo tin nhắn hoặc loại lừa đảo…</string>
+    <string name="history_filter_empty">Không tìm thấy kết quả phù hợp bộ lọc.</string>
+    <string name="history_filter_all">Tất cả (%1$d)</string>
+    <string name="history_filter_red">Đỏ (%1$d)</string>
+    <string name="history_filter_yellow">Vàng (%1$d)</string>
+    <string name="history_filter_green">Xanh (%1$d)</string>
+    <string name="history_show_all">Hiện tất cả</string>
+
+    <!-- Extra localized chrome -->
+    <string name="verdict_screen_title">Kết quả kiểm tra</string>
+    <string name="verdict_badge_red">ĐỎ • RỦI RO CAO</string>
+    <string name="verdict_badge_yellow">VÀNG • CẨN THẬN</string>
+    <string name="verdict_badge_green">XANH • VẪN KIỂM TRA</string>
+    <string name="verdict_double_check_named">Hỏi lại %1$s cho chắc</string>
+    <string name="verdict_double_check_default">Nhờ người thân tin cậy xem giúp</string>
+    <string name="verdict_ai_unreachable_title">Không kết nối được AI — Đã có kết quả quét trên máy</string>
+    <string name="verdict_redacted_text_ai">AI bằng chữ che số</string>
+    <string name="verdict_modes_button">Chế độ</string>
+    <string name="verdict_flagged_button">Đã báo cáo</string>
+    <string name="verdict_masked_copy">Bản đã che số</string>
+    <string name="verdict_original_copy">Bản gốc</string>
+    <string name="verdict_highlights_count">Đã tô sáng %1$d cụm từ / liên kết đáng ngờ</string>
+    <string name="verdict_pii_masked_count">Đã che %1$d thông tin nhạy cảm trước khi gửi AI</string>
+    <string name="home_setup_family_shortcut">Cài đặt người thân tin cậy</string>
+    <string name="home_mode_privacy">Riêng tư</string>
+    <string name="home_mode_offline">Ngoại tuyến</string>
+    <string name="settings_detected_language">Ngôn ngữ điện thoại: %1$s</string>
+    <string name="settings_privacy_pledge">Ưu tiên riêng tư: Không cần tài khoản, không quảng cáo, không quyền bộ nhớ. Lịch sử chỉ lưu trên điện thoại này.</string>
+
+    <!-- Auto-read warnings -->
+    <string name="settings_auto_read_title">Tự động đọc cảnh báo Đỏ &amp; Vàng</string>
+    <string name="settings_auto_read_desc">Tự động đọc to khi phát hiện tin nhắn nguy hiểm hoặc đáng ngờ.</string>
+
+    <!-- 5-Card Scam Guide -->
+    <string name="guide_entry_title">Cẩm nang 5 giây nhận diện lừa đảo</string>
+    <string name="guide_entry_subtitle">5 thẻ dễ hiểu về các chiêu trò lừa đảo phổ biến nhất.</string>
+    <string name="guide_open_button">Mở cẩm nang</string>
+    <string name="guide_screen_title">Cẩm nang 5 giây</string>
+    <string name="guide_screen_subtitle">Hãy dừng lại nếu gặp bất kỳ dấu hiệu nào dưới đây — đơn vị uy tín không bao giờ thúc ép bạn.</string>
+    <string name="guide_read_all">Đọc to cả 5 thẻ</string>
+    <string name="guide_card_1_title">1. Thúc ép &amp; hù dọa</string>
+    <string name="guide_card_1_body">Kẻ gian thường dọa “Khóa tài khoản trong 30 phút!”. Ngân hàng và bưu điện thật luôn cho bạn thời gian kiểm tra.</string>
+    <string name="guide_card_2_title">2. Hỏi mã OTP / mật khẩu</string>
+    <string name="guide_card_2_body">Không bao giờ đọc mã OTP 6 số, mật khẩu hay mã CVV trên thẻ — kể cả người tự xưng công an hay ngân hàng.</string>
+    <string name="guide_card_3_title">3. Liên kết lạ hoặc rút gọn</string>
+    <string name="guide_card_3_body">Cẩn thận với link bit.ly, đuôi .top/.xyz hoặc tên giả gần giống ngân hàng. Hãy tự mở ứng dụng chính thức.</string>
+    <string name="guide_card_4_title">4. Đòi phí nhỏ, thẻ cào, tiền ảo</string>
+    <string name="guide_card_4_body">Cảnh giác với “phí giao hàng lại”, phí bảo hiểm để nhận tiền hoặc yêu cầu mua thẻ quà tặng / tiền điện tử.</string>
+    <string name="guide_card_5_title">5. Cài app lạ &amp; “số mới”</string>
+    <string name="guide_card_5_body">Không cài AnyDesk/TeamViewer theo hướng dẫn người lạ. Nếu người thân nhắn từ “số mới” hỏi tiền, hãy gọi lại số cũ.</string>
+    <string name="guide_remember_footer">Quy tắc vàng: Bạn luôn có quyền cúp máy, bỏ qua tin nhắn và hỏi người thân tin cậy trước.</string>
+
+    <!-- Home screen widget -->
+    <string name="widget_label">Kiểm tra nhanh ScamCheck</string>
+    <string name="widget_description">Hai nút lớn để kiểm tra ảnh chụp màn hình hoặc tin đã sao chép chỉ với một chạm.</string>
+    <string name="widget_tagline">Kiểm tra một chạm</string>
+    <string name="widget_btn_screenshot">Ảnh chụp</string>
+    <string name="widget_btn_clipboard">Đã chép</string>
+    <string name="widget_screenshot_desc">Kiểm tra ảnh chụp màn hình</string>
+    <string name="widget_clipboard_desc">Kiểm tra văn bản vừa sao chép</string>
+
+    <!-- Official Safe Hotlines -->
+    <string name="hotlines_home_title">Đường dây nóng chính thức</string>
+    <string name="hotlines_home_subtitle">Số công an &amp; ngân hàng chính thức — không gọi số ghi trong tin nhắn lạ.</string>
+    <string name="hotlines_recovery_button">Số nóng công an &amp; ngân hàng</string>
+    <string name="hotlines_sheet_title">Đường dây nóng chính thức</string>
+    <string name="hotlines_sheet_subtitle">Chọn quốc gia để gọi tổng đài báo lừa đảo hoặc khóa thẻ ngân hàng chính thức.</string>
+    <string name="hotlines_bank_card_tip">Mẹo an toàn: Luôn gọi số chính thức in ở mặt sau thẻ ngân hàng hoặc mở trực tiếp ứng dụng ngân hàng thật của bạn.</string>
+    <string name="hotlines_action_call">Gọi %1$s</string>
+    <string name="hotlines_action_open">Mở cổng chính thức</string>
+    <string name="hotlines_footer_note">Cảnh giác với quảng cáo “lấy lại tiền bị lừa” thu phí trên mạng — đây hầu hết là lừa đảo lần hai.</string>
+
+    <!-- Quick Phone Call Check -->
+    <string name="call_home_title">Kiểm tra cuộc gọi lạ</string>
+    <string name="call_home_subtitle">Chọn điều người gọi vừa nói (công an, ngân hàng, OTP, tài khoản an toàn) để nhận diện lừa đảo.</string>
+    <string name="call_sheet_title">Kiểm tra cuộc gọi đáng ngờ</string>
+    <string name="call_sheet_subtitle">Cúp máy nếu thấy bị thúc ép, rồi chọn điều người gọi yêu cầu.</string>
+    <string name="call_sheet_tip">Lưu ý: Công an, tòa án và ngân hàng thật không bao giờ yêu cầu chuyển tiền sang “tài khoản an toàn” hay đọc mã OTP qua điện thoại.</string>
+    <string name="call_number_label">Số điện thoại hoặc tên người gọi (không bắt buộc)</string>
+    <string name="call_number_hint">Ví dụ: +84… hoặc Số lạ</string>
+    <string name="call_tactics_label">Người gọi đã nói hoặc yêu cầu gì?</string>
+    <string name="call_notes_label">Chi tiết khác (không bắt buộc)</string>
+    <string name="call_notes_hint">Nhập hoặc nói điều họ yêu cầu bạn làm…</string>
+    <string name="call_voice_button">Nói</string>
+    <string name="call_submit_button">Kiểm tra cuộc gọi này</string>
+
+    <!-- Pin Widget &amp; Comfort Display -->
+    <string name="pin_widget_title">Tiện ích màn hình chính</string>
+    <string name="pin_widget_subtitle">Đưa tiện ích 2 nút Ảnh chụp &amp; Đã chép ra màn hình chính để cha mẹ bấm một chạm.</string>
+    <string name="pin_widget_button">Ghim tiện ích ra màn hình chính</string>
+    <string name="pin_widget_requested_toast">Hãy làm theo hộp thoại trên màn hình để đặt tiện ích ScamCheck.</string>
+    <string name="pin_widget_manual_toast">Nhấn giữ khoảng trống trên màn hình chính → Tiện ích (Widgets) → ScamCheck.</string>
+    <string name="settings_comfort_section">Hiển thị dễ đọc</string>
+    <string name="settings_comfort_title">Chữ siêu lớn &amp; tương phản cao</string>
+    <string name="settings_comfort_desc">Phóng to chữ, nút bấm và tăng độ tương phản màu giúp người lớn tuổi đọc rõ hơn.</string>
+
+    <!-- Backup Family Contact &amp; Weekly Summary -->
+    <string name="settings_backup_family_header">Người thân dự phòng (không bắt buộc)</string>
+    <string name="settings_backup_family_name">Tên người dự phòng (vd: Minh, Con gái)</string>
+    <string name="settings_backup_family_phone">Số điện thoại / WhatsApp dự phòng</string>
+    <string name="verdict_contact_primary">Chính: %1$s</string>
+    <string name="verdict_contact_backup">Dự phòng: %1$s</string>
+    <string name="verdict_contact_primary_fallback">Người chính</string>
+    <string name="verdict_contact_backup_fallback">Dự phòng</string>
+    <string name="weekly_summary_title">Tổng kết an toàn 7 ngày qua</string>
+    <string name="weekly_summary_counts">%1$d lần kiểm tra tuần này • %2$d Đỏ • %3$d Vàng • %4$d Xanh</string>
+    <string name="weekly_summary_privacy">Chỉ chia sẻ số lượng — không gửi nội dung tin nhắn hay ảnh riêng tư.</string>
+    <string name="weekly_summary_share_button">Gửi tổng kết cho người thân</string>
+
+    <!-- Practice Quiz in Scam Guide -->
+    <string name="guide_tab_signs">5 dấu hiệu</string>
+    <string name="guide_tab_quiz">Thực hành (5)</string>
+    <string name="quiz_progress">Tình huống %1$d / %2$d</string>
+    <string name="quiz_prompt_header">Tin nhắn hoặc cuộc gọi này an toàn hay lừa đảo?</string>
+    <string name="quiz_read_question">Đọc to tình huống này</string>
+    <string name="quiz_choice_safe">Có vẻ an toàn</string>
+    <string name="quiz_choice_scam">Khả năng lừa đảo</string>
+    <string name="quiz_feedback_good_spot">Bạn nhận ra rất đúng!</string>
+    <string name="quiz_feedback_careful">Lưu ý nhẹ — cùng xem lại nhé:</string>
+    <string name="quiz_next_button">Tình huống tiếp</string>
+    <string name="quiz_finish_button">Xem kết quả thực hành</string>
+    <string name="quiz_done_title">Hoàn thành thực hành!</string>
+    <string name="quiz_done_score">Bạn trả lời đúng %1$d trên %2$d tình huống.</string>
+    <string name="quiz_done_subtitle">Mỗi lần dừng lại kiểm tra là một lần bảo vệ tài sản của mình. Bạn có thể luyện lại bất cứ lúc nào.</string>
+    <string name="quiz_restart_button">Luyện tập lại</string>
+
+    <!-- Trusted Safe List -->
+    <string name="safe_list_title">Danh sách tin cậy</string>
+    <string name="safe_list_subtitle">Lưu trang web ngân hàng thật, tên phòng khám hoặc số điện thoại tin cậy bạn hay dùng.</string>
+    <string name="safe_list_input_label">Trang web, tên hoặc SĐT (vd: vietcombank.com.vn)</string>
+    <string name="safe_list_add_button">Thêm</string>
+    <string name="safe_list_empty">Chưa có mục nào. Hãy thêm tên miền hoặc số chính thức ở trên.</string>
+    <string name="safe_list_added_toast">Đã thêm vào Danh sách tin cậy</string>
+    <string name="safe_list_hard_rule_note">Bảo vệ kép: Ngay cả khi khớp Danh sách tin cậy, ScamCheck vẫn cảnh báo nếu tin nhắn đòi mã OTP, AnyDesk hoặc link giả mạo.</string>
+    <string name="safe_list_remove_desc">Xóa %1$s khỏi Danh sách tin cậy</string>
+
+    <!-- Guardian Lock PIN -->
+    <string name="guardian_lock_title">Khóa bảo vệ cài đặt (PIN)</string>
+    <string name="guardian_lock_status_on">ĐANG BẬT</string>
+    <string name="guardian_lock_status_off">ĐANG TẮT</string>
+    <string name="guardian_lock_subtitle">Mã PIN 4 số tùy chọn để tránh bấm nhầm làm thay đổi số người thân, Danh sách tin cậy hoặc cài đặt AI.</string>
+    <string name="guardian_set_pin_button">Đặt mã PIN 4 số</string>
+    <string name="guardian_change_pin_button">Đổi mã PIN</string>
+    <string name="guardian_remove_pin_button">Tắt khóa PIN</string>
+    <string name="guardian_dialog_set_title">Đặt mã PIN bảo vệ 4 số</string>
+    <string name="guardian_dialog_change_title">Đổi mã PIN bảo vệ</string>
+    <string name="guardian_pin_label">Nhập 4 chữ số PIN</string>
+    <string name="guardian_pin_confirm_label">Nhập lại 4 chữ số PIN</string>
+    <string name="guardian_pin_error_digits">Vui lòng nhập đúng 4 chữ số.</string>
+    <string name="guardian_pin_error_mismatch">Hai lần nhập mã PIN chưa khớp.</string>
+    <string name="guardian_save_pin">Lưu mã PIN</string>
+    <string name="guardian_pin_enabled_toast">Đã bật khóa bảo vệ bằng PIN</string>
+    <string name="guardian_pin_disabled_toast">Đã tắt khóa PIN bảo vệ</string>
+    <string name="guardian_gate_title">Cài đặt Gia đình &amp; AI đang khóa</string>
+    <string name="guardian_gate_subtitle">Nhập mã PIN 4 số để thay đổi liên hệ người thân, Danh sách tin cậy hoặc cài đặt AI.</string>
+    <string name="guardian_unlock_button">Mở khóa cài đặt</string>
+    <string name="guardian_wrong_pin">Mã PIN chưa đúng. Thử lại hoặc đặt lại bên dưới.</string>
+    <string name="guardian_forgot_pin_button">Quên mã PIN? Đặt lại qua số người thân</string>
+    <string name="guardian_open_guide_button">Mở Cẩm nang 5 giây &amp; Thực hành</string>
+    <string name="guardian_reset_title">Đặt lại mã PIN bảo vệ</string>
+    <string name="guardian_reset_phone_body">Nhập 4 số cuối của số điện thoại người thân dự phòng hoặc người thân chính đã lưu để mở khóa.</string>
+    <string name="guardian_reset_last4_label">4 số cuối điện thoại người thân</string>
+    <string name="guardian_reset_no_phone_body">Chưa có số điện thoại người thân đủ 4 số được lưu. Bạn có thể đặt lại khóa PIN ngay lúc này.</string>
+    <string name="guardian_reset_wrong_last4">4 số vừa nhập chưa khớp số người thân chính hoặc dự phòng đã lưu.</string>
+    <string name="guardian_reset_confirm_button">Đặt lại khóa</string>
+    <string name="guardian_reset_success_toast">Đã đặt lại khóa PIN — đã mở cài đặt</string>
+
+    <!-- Home Scam Guide Shortcut &amp; Verdict Trust Link -->
+    <string name="home_guide_title">Cẩm nang 5 giây &amp; Thực hành</string>
+    <string name="home_guide_subtitle">Xem 5 dấu hiệu nhận diện và thử 5 tình huống thực hành.</string>
+    <string name="verdict_trust_link_button">Tin cậy %1$s</string>
+    <string name="verdict_trusted_badge">Đã trong danh sách tin cậy</string>
+    <string name="verdict_qr_label">MÃ QR</string>
+    <string name="verdict_link_label">LIÊN KẾT</string>
+
+    <!-- Compact Home 2-Column Tool Grid -->
+    <string name="home_grid_call_title">Kiểm tra cuộc gọi</string>
+    <string name="home_grid_call_sub">Nhận diện giả công an, ngân hàng</string>
+    <string name="home_grid_hotlines_title">Đường dây nóng</string>
+    <string name="home_grid_hotlines_sub">Số ngân hàng &amp; báo lừa đảo thật</string>
+    <string name="home_grid_guide_title">Cẩm nang &amp; Đố vui</string>
+    <string name="home_grid_guide_sub">5 dấu hiệu &amp; 5 tình huống thử</string>
+    <string name="home_grid_family_title">Người thân tin cậy</string>
+    <string name="home_grid_family_sub">Cài nút gửi nhanh cho gia đình</string>
+    <string name="home_grid_tip_title">Mẹo chia sẻ nhanh</string>
+    <string name="home_grid_tip_sub">Chia sẻ 1–3 ảnh thẳng vào app</string>
+
+    <!-- Safe Reply Scripts &amp; Verdict Follow-Up -->
+    <string name="safe_reply_title">Câu trả lời an toàn để từ chối</string>
+    <string name="safe_reply_subtitle">Chạm để sao chép câu trả lời bình tĩnh — không tranh cãi hay gửi mã.</string>
+    <string name="safe_reply_copy_action">Chép</string>
+    <string name="safe_reply_copied_toast">Đã chép câu trả lời an toàn — chỉ việc dán gửi</string>
+    <string name="followup_title">Còn băn khoăn? Hỏi thêm ngay</string>
+    <string name="followup_subtitle">Chọn nhanh câu hỏi phổ biến hoặc hỏi điều bạn đang lo.</string>
+    <string name="followup_input_hint">Ví dụ: Nếu tôi lỡ nhắn lại rồi thì sao?</string>
+    <string name="followup_ask_button">Hỏi</string>
+    <string name="followup_read_answer">Đọc câu trả lời</string>
+
+    <!-- Zero-Permission Phone Contact Picker -->
+    <string name="pick_from_contacts">Chọn từ danh bạ</string>
+    <string name="pick_contact_loaded_toast">Đã điền %1$s từ danh bạ</string>
+    <string name="pick_contact_failed_toast">Không đọc được số điện thoại — vui lòng nhập tay.</string>
+
+    <!-- Repeat Scammer Memory &amp; History Insights -->
+    <string name="repeat_banner_title_red">Đã gặp trước đây — Từng cảnh báo ĐỎ</string>
+    <string name="repeat_banner_title_yellow">Đã gặp trước đây — Từng cảnh báo Vàng</string>
+    <string name="repeat_banner_matched">Trùng khớp: %1$s</string>
+    <string name="repeat_banner_meta">Đã gặp %1$d lần trước • Lần cuối %2$s</string>
+    <string name="history_insights_title">Thống kê bảo vệ</string>
+    <string name="history_insights_stopped">Đã chặn %1$d tin đáng ngờ/nguy hiểm trong tổng số %2$d lần kiểm tra</string>
+    <string name="history_insights_top_type">Loại hay gặp nhất: %1$s</string>
+    <string name="history_insights_repeats">Phát hiện %1$d liên kết hoặc số điện thoại lặp lại</string>
+    <string name="history_repeat_badge">LẶP LẠI</string>
+
+    <!-- Auto Suggestions &amp; Activity Log -->
+    <string name="suggestion_update_title">Đã có bản cập nhật mới cho ScamCheck</string>
+    <string name="suggestion_update_body">Phiên bản ScamCheck mới (v%1$d) đã sẵn sàng trên Google Play với các cải tiến chống lừa đảo mới nhất.</string>
+    <string name="suggestion_update_accept">Cập nhật ngay</string>
+
+    <string name="suggestion_rate_title">ScamCheck có hữu ích với bạn không?</string>
+    <string name="suggestion_rate_body">Nếu ScamCheck giúp bạn kiểm tra tin nhắn an tâm hơn, một đánh giá ngắn sẽ giúp nhiều gia đình khác tìm thấy ứng dụng hơn.</string>
+    <string name="suggestion_rate_accept">Đánh giá ứng dụng</string>
+
+    <string name="suggestion_share_title">Chia sẻ để bảo vệ người thân</string>
+    <string name="suggestion_share_body">Bạn có người thân hay bạn bè hay nhận tin nhắn, cuộc gọi đáng ngờ không? Hãy chia sẻ ScamCheck để cùng phòng tránh.</string>
+    <string name="suggestion_share_accept">Chia sẻ ứng dụng</string>
+
+    <string name="suggestion_maybe_later">Để sau</string>
+    <string name="suggestion_never_ask">Không hỏi lại</string>
+
+    <string name="settings_growth_title">Cập nhật, Chia sẻ &amp; Nhật ký hoạt động</string>
+    <string name="settings_growth_subtitle">Chia sẻ ScamCheck cho người thân, gửi đánh giá, kiểm tra cập nhật Google Play hoặc xem nhật ký hoạt động riêng tư trên máy.</string>
+    <string name="settings_growth_stats">%1$d lượt mở • %2$d lần kiểm tra • %3$d sự kiện đã ghi</string>
+    <string name="settings_share_app_button">Chia sẻ</string>
+    <string name="settings_rate_app_button">Đánh giá</string>
+    <string name="settings_check_updates_button">Kiểm tra cập nhật</string>
+    <string name="settings_checking_updates">Đang kiểm tra…</string>
+    <string name="settings_view_activity_log">Xem hoạt động gần đây (%1$d)</string>
+    <string name="settings_hide_activity_log">Ẩn nhật ký hoạt động</string>
+    <string name="settings_clear_activity_log">Xóa nhật ký</string>
+    <string name="settings_activity_log_empty">Chưa có sự kiện nào được ghi lại.</string>
+    <string name="settings_activity_log_cleared_toast">Đã xóa nhật ký hoạt động trên máy.</string>
+    <string name="settings_update_available_toast">Đã có bản cập nhật v%1$d — đang mở Google Play.</string>
+    <string name="settings_update_latest_toast">Bạn đang dùng phiên bản ScamCheck mới nhất.</string>
+    <string name="settings_update_unavailable_toast">Trạng thái cập nhật Google Play chưa khả dụng ở bản thử nghiệm này.</string>
+    <string name="settings_rate_thanks_toast">Cảm ơn bạn đã ủng hộ ScamCheck!</string>
+</resources>

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">Проверить</string>
+    <string name="nav_history">История</string>
+    <string name="nav_settings">Семья и ИИ</string>
+
+    <string name="home_greeting">Безопасно ли это сообщение?</string>
+    <string name="verdict_red_title">Вероятно мошенничество — Стоп</string>
+    <string name="verdict_yellow_title">Будьте очень осторожны</string>
+    <string name="verdict_green_title">Явных признаков не найдено</string>
+</resources>

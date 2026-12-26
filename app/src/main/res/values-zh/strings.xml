@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">检测</string>
+    <string name="nav_history">历史</string>
+    <string name="nav_settings">亲友与AI</string>
+
+    <string name="home_greeting">这条消息安全吗？</string>
+    <string name="verdict_red_title">疑似诈骗 — 请立即停止</string>
+    <string name="verdict_yellow_title">请保持高度警惕</string>
+    <string name="verdict_green_title">暂未发现明显可疑迹象</string>
+</resources>

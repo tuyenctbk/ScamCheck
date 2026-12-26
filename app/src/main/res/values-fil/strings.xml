@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">Suriin</string>
+    <string name="nav_history">Kasaysayan</string>
+    <string name="nav_settings">Pamilya at AI</string>
+
+    <string name="home_greeting">Ligtas ba ang mensaheng ito?</string>
+    <string name="verdict_red_title">Malamang na Scam — Huminto</string>
+    <string name="verdict_yellow_title">Mag-ingat nang Mabuti</string>
+    <string name="verdict_green_title">Walang Malinaw na Tanda</string>
+</resources>

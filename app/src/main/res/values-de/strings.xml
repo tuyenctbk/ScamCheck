@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">Prüfen</string>
+    <string name="nav_history">Verlauf</string>
+    <string name="nav_settings">Familie &amp; KI</string>
+
+    <string name="home_greeting">Ist diese Nachricht sicher?</string>
+    <string name="verdict_red_title">Wahrscheinlich Betrug — Stopp</string>
+    <string name="verdict_yellow_title">Sehr Vorsichtig Sein</string>
+    <string name="verdict_green_title">Keine Auffälligen Merkmale</string>
+</resources>

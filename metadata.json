@@ -1,0 +1,6 @@
+{
+  "name": "ScamCheck",
+  "description": "Senior-friendly scam and phishing screenshot checker with offline OCR, URL forensics, graceful AI fallbacks, voice readout, and one-tap family double-check.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

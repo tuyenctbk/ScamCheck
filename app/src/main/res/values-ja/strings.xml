@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">確認</string>
+    <string name="nav_history">履歴</string>
+    <string name="nav_settings">家族とAI</string>
+
+    <string name="home_greeting">このメッセージは安全ですか？</string>
+    <string name="verdict_red_title">詐欺の可能性大 — 中止してください</string>
+    <string name="verdict_yellow_title">十分にご注意ください</string>
+    <string name="verdict_green_title">明確な不審点はありません</string>
+</resources>

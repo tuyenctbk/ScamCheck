@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">ScamCheck</string>
+    <string name="nav_check">जांचें</string>
+    <string name="nav_history">इतिहास</string>
+    <string name="nav_settings">परिवार और एआई</string>
+
+    <string name="home_greeting">क्या यह संदेश सुरक्षित है?</string>
+    <string name="verdict_red_title">संभावित धोखाधड़ी — रुकें</string>
+    <string name="verdict_yellow_title">बहुत सावधान रहें</string>
+    <string name="verdict_green_title">कोई स्पष्ट संकेत नहीं मिला</string>
+</resources>

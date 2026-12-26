@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="check_screenshot"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_gallery"
+        android:shortcutShortLabel="@string/shortcut_check_screenshot"
+        android:shortcutLongLabel="@string/shortcut_check_screenshot_long">
+        <intent
+            android:action="com.soloprono.scamcheck.ACTION_PICK_SCREENSHOT"
+            android:targetPackage="com.soloprono.scamcheck"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="check_clipboard"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_edit"
+        android:shortcutShortLabel="@string/shortcut_check_clipboard"
+        android:shortcutLongLabel="@string/shortcut_check_clipboard_long">
+        <intent
+            android:action="com.soloprono.scamcheck.ACTION_CHECK_CLIPBOARD"
+            android:targetPackage="com.soloprono.scamcheck"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="open_family_settings"
+        android:enabled="true"
+        android:icon="@android:drawable/ic_menu_preferences"
+        android:shortcutShortLabel="@string/shortcut_family_settings"
+        android:shortcutLongLabel="@string/shortcut_family_settings_long">
+        <intent
+            android:action="com.soloprono.scamcheck.ACTION_OPEN_SETTINGS"
+            android:targetPackage="com.soloprono.scamcheck"
+            android:targetClass="com.example.MainActivity" />
+    </shortcut>
+</shortcuts>
