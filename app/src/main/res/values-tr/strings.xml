@@ -8,4 +8,29 @@
     <string name="verdict_red_title">Muhtemel Dolandırıcılık — Durun</string>
     <string name="verdict_yellow_title">Çok Dikkatli Olun</string>
     <string name="verdict_green_title">Belirgin Bir Belirti Yok</string>
+
+    <string name="verdict_short_red">Likely Scam</string>
+    <string name="verdict_short_yellow">Caution</string>
+    <string name="verdict_short_green">Safe</string>
+    <string name="region_global">Global / International</string>
+    <string name="region_us">United States (US)</string>
+    <string name="region_uk">United Kingdom (UK)</string>
+    <string name="region_vn">Vietnam (VN)</string>
+    <string name="region_sg">Singapore (SG)</string>
+    <string name="region_au">Australia (AU)</string>
+    <string name="region_in">India (IN)</string>
+    <string name="region_hint_global">Standard fraud checks for international links and sender numbers.</string>
+    <string name="region_hint_us">Specialized checks for IRS, USPS, Zelle, bank alerts, and US area codes.</string>
+    <string name="region_hint_uk">Specialized checks for HMRC, Royal Mail, NHS, TV Licensing, and UK banks.</string>
+    <string name="region_hint_vn">Specialized checks for VNeID, bank OTP, police impersonation, and VN delivery scams.</string>
+    <string name="region_hint_sg">Specialized checks for Singpass, CPF, DBS/OCBC, ICA, and SG government alerts.</string>
+    <string name="region_hint_au">Specialized checks for myGov, Australia Post, Linkt, ATO, and Australian bank scams.</string>
+    <string name="region_hint_in">Specialized checks for UPI, electricity bill threats, Aadhaar, and India courier scams.</string>
+    <string name="weekly_share_subject">ScamCheck Weekly Family Protection Report</string>
+    <string name="weekly_share_chooser_named">Share protection summary with %1</string>
+    <string name="weekly_share_chooser_default">Share protection summary with family</string>
+    <string name="lang_auto_phone">Auto (Phone language)</string>
+    <string name="analyzing_step_ocr">Reading text and codes</string>
+    <string name="analyzing_step_links">Inspecting link destinations</string>
+    <string name="analyzing_step_check">Evaluating scam indicators</string>
 </resources>

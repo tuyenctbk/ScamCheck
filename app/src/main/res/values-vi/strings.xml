@@ -399,4 +399,29 @@
     <string name="settings_update_latest_toast">Bạn đang dùng phiên bản ScamCheck mới nhất.</string>
     <string name="settings_update_unavailable_toast">Trạng thái cập nhật Google Play chưa khả dụng ở bản thử nghiệm này.</string>
     <string name="settings_rate_thanks_toast">Cảm ơn bạn đã ủng hộ ScamCheck!</string>
+
+    <string name="verdict_short_red">Lừa đảo</string>
+    <string name="verdict_short_yellow">Cẩn trọng</string>
+    <string name="verdict_short_green">An toàn</string>
+    <string name="region_global">Quốc tế / Toàn cầu</string>
+    <string name="region_us">Hoa Kỳ (US)</string>
+    <string name="region_uk">Vương quốc Anh (UK)</string>
+    <string name="region_vn">Việt Nam (VN)</string>
+    <string name="region_sg">Singapore (SG)</string>
+    <string name="region_au">Úc (AU)</string>
+    <string name="region_in">Ấn Độ (IN)</string>
+    <string name="region_hint_global">Kiểm tra lừa đảo tiêu chuẩn cho các liên kết và số điện thoại quốc tế.</string>
+    <string name="region_hint_us">Kiểm tra chuyên sâu IRS, USPS, Zelle, thông báo ngân hàng và mã vùng Mỹ.</string>
+    <string name="region_hint_uk">Kiểm tra chuyên sâu HMRC, Royal Mail, NHS, TV Licensing và ngân hàng Anh.</string>
+    <string name="region_hint_vn">Kiểm tra chuyên sâu VNeID, OTP ngân hàng, giả danh công an và bẫy giao hàng.</string>
+    <string name="region_hint_sg">Kiểm tra chuyên sâu Singpass, CPF, DBS/OCBC, ICA và cảnh báo cơ quan Singapore.</string>
+    <string name="region_hint_au">Kiểm tra chuyên sâu myGov, Australia Post, Linkt, ATO và ngân hàng Úc.</string>
+    <string name="region_hint_in">Kiểm tra chuyên sâu UPI, dọa cắt điện, Aadhaar và bẫy chuyển phát Ấn Độ.</string>
+    <string name="weekly_share_subject">Báo cáo bảo vệ gia đình hàng tuần ScamCheck</string>
+    <string name="weekly_share_chooser_named">Gửi tóm tắt bảo vệ cho %1</string>
+    <string name="weekly_share_chooser_default">Gửi tóm tắt bảo vệ cho gia đình</string>
+    <string name="lang_auto_phone">Tự động (Theo ngôn ngữ máy)</string>
+    <string name="analyzing_step_ocr">Đọc chữ và mã QR</string>
+    <string name="analyzing_step_links">Kiểm tra đích đến liên kết</string>
+    <string name="analyzing_step_check">Đánh giá dấu hiệu lừa đảo</string>
 </resources>
