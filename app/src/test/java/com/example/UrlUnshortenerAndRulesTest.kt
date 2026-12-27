@@ -25,7 +25,7 @@ class UrlUnshortenerAndRulesTest {
         assertFalse(UrlUnshortener.isPublicHttpUrl("http://169.254.169.254/latest/meta-data"))
         assertFalse(UrlUnshortener.isPublicHttpUrl("file:///etc/passwd"))
         assertFalse(UrlUnshortener.isPublicHttpUrl("javascript:alert(1)"))
-        assertTrue(UrlUnshortener.isPublicHttpUrl("https://bit.ly/safe-check"))
+        assertTrue(UrlUnshortener.isPublicHttpUrl("https://example.com/safe-check"))
 
         assertNull(UrlUnshortener.resolveRelativeLocation("https://bit.ly/a", "javascript:alert(1)"))
         assertEquals(

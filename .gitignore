@@ -1,19 +1,41 @@
-*.iml
+# Secrets & signing keys
+/local.properties
+local.properties
+.env
+.env.local
+*.jks
+*.keystore
+debug.keystore
+
+# Build artifacts
+/build
+**/build/
+app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Gradle & Kotlin
 .gradle
 .kotlin
-/local.properties
+
+# IDE & project files
+*.iml
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
-.DS_Store
-/build
+/.idea/deploymentTargetSelector.xml
 /captures
 .externalNativeBuild
 .cxx
-local.properties
-.env
-debug.keystore
 .android-preview/
+
+# OS & diagnostics
+.DS_Store
+*.hprof
+*.log

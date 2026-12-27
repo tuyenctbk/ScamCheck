@@ -5,6 +5,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Handler
+import android.os.Looper
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
@@ -293,17 +295,25 @@ object ShareHelper {
     fun shareWeeklyCheckIn(
         context: Context,
         summaryText: String,
-        familyName: String
+        familyName: String,
+        language: VerdictLanguage = VerdictLanguage.AUTO
     ) {
+        val locale = language.toUiLocale()
+        val cfg = android.content.res.Configuration(context.resources.configuration).apply {
+            setLocale(locale)
+        }
+        val res = context.createConfigurationContext(cfg).resources
         val intent = Intent(Intent.ACTION_SEND).apply {
             type = "text/plain"
             putExtra(Intent.EXTRA_TEXT, summaryText)
-            putExtra(Intent.EXTRA_SUBJECT, "ScamCheck Weekly Safety Check-In")
+            putExtra(Intent.EXTRA_SUBJECT, res.getString(com.example.R.string.weekly_share_subject))
         }
-        val chooser = Intent.createChooser(
-            intent,
-            if (familyName.isNotBlank()) "Send Check-In to $familyName" else "Share Weekly Check-In"
-        )
+        val chooserTitle = if (familyName.isNotBlank()) {
+            res.getString(com.example.R.string.weekly_share_chooser_named, familyName.trim())
+        } else {
+            res.getString(com.example.R.string.weekly_share_chooser_default)
+        }
+        val chooser = Intent.createChooser(intent, chooserTitle)
         runCatching { context.startActivity(chooser) }
             .onFailure { Log.e("ShareHelper", "Could not share weekly summary", it) }
     }
@@ -370,26 +380,35 @@ object WeeklySummaryBuilder {
 }
 
 class VerdictSpeaker(context: Context) : TextToSpeech.OnInitListener {
+    private val mainHandler = Handler(Looper.getMainLooper())
     private var tts: TextToSpeech? = TextToSpeech(context.applicationContext, this)
     private var ready = false
     private var pendingSpeak: Triple<String, Float, String>? = null
     var onSpeakingChanged: ((Boolean) -> Unit)? = null
+
+    private fun notifySpeaking(speaking: Boolean) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            onSpeakingChanged?.invoke(speaking)
+        } else {
+            mainHandler.post { onSpeakingChanged?.invoke(speaking) }
+        }
+    }
 
     override fun onInit(status: Int) {
         if (status == TextToSpeech.SUCCESS) {
             tts?.language = Locale.getDefault()
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {
-                    onSpeakingChanged?.invoke(true)
+                    notifySpeaking(true)
                 }
 
                 override fun onDone(utteranceId: String?) {
-                    onSpeakingChanged?.invoke(false)
+                    notifySpeaking(false)
                 }
 
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) {
-                    onSpeakingChanged?.invoke(false)
+                    notifySpeaking(false)
                 }
             })
             ready = true
@@ -426,7 +445,7 @@ class VerdictSpeaker(context: Context) : TextToSpeech.OnInitListener {
 
     fun stop() {
         tts?.stop()
-        onSpeakingChanged?.invoke(false)
+        notifySpeaking(false)
     }
 
     fun release() {

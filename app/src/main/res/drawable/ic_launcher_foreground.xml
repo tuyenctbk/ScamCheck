@@ -1,8 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="66dp"
-        android:height="66dp"
-        android:drawable="@drawable/ic_scamcheck_badge_1798294835435"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Centered inside the 66dp adaptive safe zone (21..87) -->
+    <!-- Soft shadow silhouette beneath shield -->
+    <path
+        android:fillColor="#2A000000"
+        android:pathData="M54,25.5 L76.5,33.5 L76.5,52.5 C76.5,67 66.5,79 54,84.5 C41.5,79 31.5,67 31.5,52.5 L31.5,33.5 Z" />
+
+    <!-- Warm ivory protective shield -->
+    <path
+        android:fillColor="#FAF8F4"
+        android:pathData="M54,23.5 L76,31.5 L76,51 C76,65.5 66.2,77.2 54,82.5 C41.8,77.2 32,65.5 32,51 L32,31.5 Z" />
+
+    <!-- Subtle inner shield bevel -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,26.8 L72.8,33.6 L72.8,50.8 C72.8,63.2 64.5,73.4 54,78.4 C43.5,73.4 35.2,63.2 35.2,50.8 L35.2,33.6 Z"
+        android:strokeColor="#E6DFD2"
+        android:strokeWidth="1.2" />
+
+    <!-- Magnifying glass handle -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M61.8,59.8 L70.2,68.2"
+        android:strokeColor="#123B4B"
+        android:strokeLineCap="round"
+        android:strokeWidth="5.2" />
+
+    <!-- Magnifying glass outer ring -->
+    <path
+        android:fillColor="#FAF8F4"
+        android:pathData="M52,50m-12.5,0a12.5,12.5 0,1 1,25 0a12.5,12.5 0,1 1,-25 0"
+        android:strokeColor="#123B4B"
+        android:strokeWidth="4.4" />
+
+    <!-- Amber-gold lens badge -->
+    <path
+        android:fillColor="#F59E0B"
+        android:pathData="M52,50m-8.2,0a8.2,8.2 0,1 1,16.4 0a8.2,8.2 0,1 1,-16.4 0" />
+
+    <!-- Crisp white checkmark inside gold badge -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M47.8,50.2 L50.8,53.2 L56.6,47.0"
+        android:strokeColor="#FFFFFF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:strokeWidth="2.9" />
+</vector>

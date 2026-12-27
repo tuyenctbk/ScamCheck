@@ -22,7 +22,6 @@ import com.example.data.PromptSchedulerEngine
 import com.example.data.RegionPreset
 import com.example.data.RepeatScammerDetector
 import com.example.data.RepeatScammerMatch
-import com.example.data.SampleScamCatalog
 import com.example.data.ScanHistoryDatabase
 import com.example.data.ScanHistoryRepository
 import com.example.data.ScanReport
@@ -192,8 +191,7 @@ class ScamCheckViewModel(application: Application) : AndroidViewModel(applicatio
         backupFamilyName: String,
         backupFamilyPhone: String,
         region: RegionPreset,
-        verdictLanguage: VerdictLanguage,
-        runSampleAfter: Boolean
+        verdictLanguage: VerdictLanguage
     ) {
         _forceWizardOpen.value = false
         viewModelScope.launch {
@@ -216,11 +214,6 @@ class ScamCheckViewModel(application: Application) : AndroidViewModel(applicatio
                     verdictLanguage,
                     com.example.R.string.vm_setup_complete_default
                 )
-            }
-            if (runSampleAfter) {
-                val sampleText = SampleScamCatalog.forContext(region, verdictLanguage).first().text
-                _textInput.value = sampleText
-                checkText(sampleText)
             }
         }
     }
@@ -359,7 +352,8 @@ class ScamCheckViewModel(application: Application) : AndroidViewModel(applicatio
                 baseline = baseline,
                 prefs = prefs,
                 forceTextOnly = forceTextOnly,
-                ignoreOfflineSetting = true
+                ignoreOfflineSetting = true,
+                existingReportId = current.id
             )
         }
     }
@@ -369,7 +363,8 @@ class ScamCheckViewModel(application: Application) : AndroidViewModel(applicatio
         baseline: ScanReport,
         prefs: UserPreferences,
         forceTextOnly: Boolean,
-        ignoreOfflineSetting: Boolean = false
+        ignoreOfflineSetting: Boolean = false,
+        existingReportId: Long = 0L
     ) {
         val isVi = prefs.verdictLanguage.resolveEffective() == VerdictLanguage.VI
         val canUseNetwork = prefs.engineMode != EngineMode.OFFLINE_ONLY || ignoreOfflineSetting
@@ -396,13 +391,16 @@ class ScamCheckViewModel(application: Application) : AndroidViewModel(applicatio
         val repeatMatch = RepeatScammerDetector.findRepeatMatch(
             extractedText = unshortenedBaseline.extractedText,
             links = unshortenedBaseline.links,
-            history = priorHistory
+            history = priorHistory,
+            excludeReportId = existingReportId
         )
         val escalatedBaseline = RepeatScammerDetector.applyRepeatEscalation(
             report = unshortenedBaseline,
             match = repeatMatch,
             isVi = isVi
-        )
+        ).let { report ->
+            if (existingReportId > 0L) report.copy(id = existingReportId) else report
+        }
 
         if (prefs.engineMode == EngineMode.OFFLINE_ONLY && !ignoreOfflineSetting) {
             val offlineMsg = localizedString(
@@ -456,7 +454,9 @@ class ScamCheckViewModel(application: Application) : AndroidViewModel(applicatio
             report = rawFinalReport,
             match = repeatMatch,
             isVi = isVi
-        )
+        ).let { report ->
+            if (existingReportId > 0L) report.copy(id = existingReportId) else report
+        }
 
         val saved = saveAndReturn(finalReport)
         recordCompletedVerdictEvent(saved)

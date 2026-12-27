@@ -146,7 +146,7 @@ fun SafeHotlinesSheet(
                     FilterChip(
                         selected = selectedRegion == region,
                         onClick = { selectedRegion = region },
-                        label = { Text(region.displayName) },
+                        label = { Text(stringResource(region.displayNameRes())) },
                         modifier = Modifier.testTag("hotlines_region_${region.code.lowercase()}")
                     )
                 }

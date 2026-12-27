@@ -1,7 +1,19 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -239,7 +251,21 @@ fun ScamGuideScreen(
                     .padding(horizontal = 20.dp, vertical = 10.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                if (selectedTab == 0) {
+                AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = {
+                        if (targetState > initialState) {
+                            (slideInHorizontally(tween(220)) { it / 4 } + fadeIn(tween(200))) togetherWith
+                                (slideOutHorizontally(tween(180)) { -it / 4 } + fadeOut(tween(150)))
+                        } else {
+                            (slideInHorizontally(tween(220)) { -it / 4 } + fadeIn(tween(200))) togetherWith
+                                (slideOutHorizontally(tween(180)) { it / 4 } + fadeOut(tween(150)))
+                        }
+                    },
+                    label = "guide_tab_transition"
+                ) { activeTab ->
+                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                        if (activeTab == 0) {
                     Text(
                         text = stringResource(R.string.guide_screen_subtitle),
                         style = MaterialTheme.typography.bodyLarge,
@@ -353,24 +379,26 @@ fun ScamGuideScreen(
                             )
                         }
                     }
-                } else {
-                    PracticeQuizContent(
-                        isVi = isVi,
-                        isSpeaking = isSpeaking,
-                        onToggleSpeak = { text ->
-                            if (isSpeaking) {
-                                speaker.stop()
-                            } else {
-                                speaker.speak(
-                                    text = text,
-                                    rate = speechRate,
-                                    languageTag = languageTag
-                                )
-                            }
-                        },
-                        onStopSpeech = { speaker.stop() },
-                        onQuizCompleted = onQuizCompleted
-                    )
+                        } else {
+                            PracticeQuizContent(
+                                isVi = isVi,
+                                isSpeaking = isSpeaking,
+                                onToggleSpeak = { text ->
+                                    if (isSpeaking) {
+                                        speaker.stop()
+                                    } else {
+                                        speaker.speak(
+                                            text = text,
+                                            rate = speechRate,
+                                            languageTag = languageTag
+                                        )
+                                    }
+                                },
+                                onStopSpeech = { speaker.stop() },
+                                onQuizCompleted = onQuizCompleted
+                            )
+                        }
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -432,12 +460,23 @@ private fun PracticeQuizContent(
     var quizCompleted by rememberSaveable { mutableStateOf(false) }
 
     if (quizCompleted) {
+        val trophyScale = remember { Animatable(0.7f) }
+        LaunchedEffect(Unit) {
+            trophyScale.animateTo(
+                1f,
+                spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow)
+            )
+        }
         Card(
             shape = MaterialTheme.shapes.extraLarge,
             colors = CardDefaults.cardColors(containerColor = verdictColors.greenContainer.copy(alpha = 0.7f)),
             border = BorderStroke(1.5.dp, verdictColors.greenSolid.copy(alpha = 0.45f)),
             modifier = Modifier
                 .fillMaxWidth()
+                .graphicsLayer {
+                    scaleX = trophyScale.value
+                    scaleY = trophyScale.value
+                }
                 .testTag("quiz_completed_card")
         ) {
             Column(

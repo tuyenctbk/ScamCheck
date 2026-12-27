@@ -246,7 +246,8 @@ fun HistoryScreen(
                                     ShareHelper.shareWeeklyCheckIn(
                                         context = context,
                                         summaryText = msg,
-                                        familyName = preferences.familyName
+                                        familyName = preferences.familyName,
+                                        language = preferences.verdictLanguage
                                     )
                                 },
                                 shape = MaterialTheme.shapes.small,
@@ -345,7 +346,7 @@ fun HistoryScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Close,
-                                        contentDescription = "Clear search"
+                                        contentDescription = stringResource(R.string.history_clear_search_desc)
                                     )
                                 }
                             }
@@ -434,7 +435,8 @@ fun HistoryScreen(
                                 isVi = isVi,
                                 isRepeatMatch = report.id in repeatReportIds,
                                 onClick = { onOpenReport(report) },
-                                onDelete = { onDeleteReport(report.id) }
+                                onDelete = { onDeleteReport(report.id) },
+                                modifier = Modifier.animateItem()
                             )
                         }
                     }
@@ -474,7 +476,8 @@ private fun HistoryRowCard(
     isVi: Boolean,
     isRepeatMatch: Boolean,
     onClick: () -> Unit,
-    onDelete: () -> Unit
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val verdictColors = LocalVerdictColors.current
     val (solid, container) = when (report.verdict) {
@@ -492,7 +495,7 @@ private fun HistoryRowCard(
         shape = MaterialTheme.shapes.large,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .testTag("history_item_${report.id}")
     ) {
@@ -528,7 +531,7 @@ private fun HistoryRowCard(
                         color = container
                     ) {
                         Text(
-                            text = report.verdict.storageValue,
+                            text = stringResource(report.verdict.labelRes()),
                             style = MaterialTheme.typography.labelSmall,
                             color = solid,
                             fontWeight = FontWeight.Bold,
@@ -565,7 +568,7 @@ private fun HistoryRowCard(
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    text = "${report.scamType} • ${report.source.localizedLabel(isVi)}",
+                    text = "${report.scamType} • ${stringResource(report.source.labelRes())}",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,

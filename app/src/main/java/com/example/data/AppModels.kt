@@ -5,6 +5,12 @@ enum class VerdictLevel(val storageValue: String) {
     YELLOW("YELLOW"),
     GREEN("GREEN");
 
+    fun labelRes(): Int = when (this) {
+        RED -> com.example.R.string.verdict_short_red
+        YELLOW -> com.example.R.string.verdict_short_yellow
+        GREEN -> com.example.R.string.verdict_short_green
+    }
+
     companion object {
         fun fromStorage(value: String?): VerdictLevel = when (value?.uppercase()) {
             "RED", "HIGH", "SCAM", "DANGEROUS" -> RED
@@ -51,6 +57,26 @@ enum class RegionPreset(val code: String, val displayName: String, val contextHi
     SG("SG", "Singapore", "SingPost/DHL delivery scams, DBS/OCBC/UOB alerts, Gov.sg impersonation, PayNow fake screenshots, job commission scams."),
     AU("AU", "Australia", "AusPost/Toll parcel texts, myGov/ATO/Linkt toll scams, CommBank/Westpac/ANZ impersonation, PayID marketplace buyer scams."),
     IN("IN", "India", "UPI/PhonePe/GPay collect scams, India Post/KYC expiry SMS, electricity bill disconnection threats, SBI/HDFC/ICICI impersonation.");
+
+    fun displayNameRes(): Int = when (this) {
+        GLOBAL -> com.example.R.string.region_global
+        US -> com.example.R.string.region_us
+        UK -> com.example.R.string.region_uk
+        VN -> com.example.R.string.region_vn
+        SG -> com.example.R.string.region_sg
+        AU -> com.example.R.string.region_au
+        IN -> com.example.R.string.region_in
+    }
+
+    fun contextHintRes(): Int = when (this) {
+        GLOBAL -> com.example.R.string.region_hint_global
+        US -> com.example.R.string.region_hint_us
+        UK -> com.example.R.string.region_hint_uk
+        VN -> com.example.R.string.region_hint_vn
+        SG -> com.example.R.string.region_hint_sg
+        AU -> com.example.R.string.region_hint_au
+        IN -> com.example.R.string.region_hint_in
+    }
 
     companion object {
         fun fromCode(code: String?): RegionPreset =
@@ -166,7 +192,7 @@ enum class VerdictLanguage(
             HI -> java.util.Locale.forLanguageTag("hi")
             ID -> java.util.Locale.forLanguageTag("id")
             TH -> java.util.Locale.forLanguageTag("th")
-            FIL -> java.util.Locale.forLanguageTag("tl")
+            FIL -> java.util.Locale.forLanguageTag("fil")
             JA -> java.util.Locale.JAPANESE
             KO -> java.util.Locale.KOREAN
             ZH -> java.util.Locale.SIMPLIFIED_CHINESE
@@ -207,161 +233,3 @@ data class UserPreferences(
     val hasGuardianPin: Boolean
         get() = guardianPinHash.isNotBlank()
 }
-
-data class SampleScam(
-    val id: String,
-    val title: String,
-    val subtitle: String,
-    val text: String
-)
-
-object SampleScamCatalog {
-    fun forContext(region: RegionPreset, language: VerdictLanguage): List<SampleScam> {
-        val isVi = language.resolveEffective() == VerdictLanguage.VI
-        if (isVi) {
-            return listOf(
-                SampleScam(
-                    id = "courier",
-                    title = "Tin nhắn giao hàng giả",
-                    subtitle = "Thu phí 15.000đ + link .top",
-                    text = "GHN THÔNG BÁO: Đơn hàng của bạn bị giữ tại kho do thiếu địa chỉ. " +
-                        "Vui lòng cập nhật trong 12 giờ và thanh toán phí giao lại 15.000đ tại: https://bit.ly/ghn-xac-nhan-top"
-                ),
-                SampleScam(
-                    id = "bank",
-                    title = "Cảnh báo khóa tài khoản",
-                    subtitle = "Giả Vietcombank đòi mã OTP",
-                    text = "KHẨN CẤP Vietcombank: Phát hiện đăng nhập lạ. Tài khoản sẽ bị khóa sau 30 phút nếu không " +
-                        "cập nhật sinh trắc học và gửi mã OTP 6 số tại http://vcb-verify-secure.top/login"
-                ),
-                SampleScam(
-                    id = "buyer",
-                    title = "Giả Công an / VNeID",
-                    subtitle = "Dọa chuyển tiền xác minh",
-                    text = "Người gọi tự xưng công an điều tra VNeID yêu cầu gọi video xác minh, không được cúp máy, " +
-                        "không nói cho người thân và chuyển tiền sang tài khoản an toàn để kiểm tra."
-                )
-            )
-        }
-
-        return when (region) {
-            RegionPreset.UK -> listOf(
-                SampleScam(
-                    id = "courier",
-                    title = "Royal Mail Fee SMS",
-                    subtitle = "Fake parcel redelivery link",
-                    text = "Royal Mail: Your parcel has an unpaid £1.99 shipping fee and will be returned today. " +
-                        "Pay immediately to reschedule: https://bit.ly/royal-mail-fee-top"
-                ),
-                SampleScam(
-                    id = "bank",
-                    title = "Urgent Bank OTP",
-                    subtitle = "Account frozen scare",
-                    text = "URGENT ALERT: Suspicious login detected on your UK bank account. Your card will be locked in 30 minutes. " +
-                        "Reply with your 6-digit OTP code or verify at http://secure-ukbank-verify.top/login"
-                ),
-                SampleScam(
-                    id = "buyer",
-                    title = "Hi Mum WhatsApp",
-                    subtitle = "New number emergency trick",
-                    text = "Hi Mum, I dropped my phone and this is my new number. Can you pay an urgent £450 bill for me right away? Don't call my old number."
-                )
-            )
-
-            RegionPreset.AU -> listOf(
-                SampleScam(
-                    id = "courier",
-                    title = "AusPost / Toll Fee",
-                    subtitle = "Fake parcel & toll link",
-                    text = "AusPost Notice: Your parcel could not be delivered due to an incomplete address. " +
-                        "Update details within 12 hours: https://bit.ly/auspost-track-top"
-                ),
-                SampleScam(
-                    id = "bank",
-                    title = "Urgent Bank OTP",
-                    subtitle = "Account suspended alert",
-                    text = "URGENT ALERT: Suspicious login detected on your CommBank account. Your account will be suspended in 30 minutes. " +
-                        "Reply with the 6-digit OTP code or verify at http://secure-bank-verify.top/login"
-                ),
-                SampleScam(
-                    id = "buyer",
-                    title = "PayID Marketplace",
-                    subtitle = "Fake business upgrade fee",
-                    text = "Hi, I want to buy your sofa! I sent payment via PayID — check your email spam folder and send $150 to upgrade your account to business to release the funds."
-                )
-            )
-
-            RegionPreset.SG -> listOf(
-                SampleScam(
-                    id = "courier",
-                    title = "SingPost Parcel Fee",
-                    subtitle = "Fake redelivery link",
-                    text = "SingPost Alert: Your parcel is held at warehouse due to incomplete address. " +
-                        "Pay $1.99 redelivery fee within 12 hours at https://bit.ly/singpost-fee-top"
-                ),
-                SampleScam(
-                    id = "bank",
-                    title = "DBS / OCBC OTP Scare",
-                    subtitle = "Account locked alert",
-                    text = "URGENT: Unauthorized login detected on your DBS account. Verify within 30 minutes with your OTP code at http://dbs-secure-check.top/login"
-                ),
-                SampleScam(
-                    id = "buyer",
-                    title = "Fake Police / Safe Acct",
-                    subtitle = "Caller asks to transfer funds",
-                    text = "Caller claimed to be police and asked me to stay on the line, tell no one, and transfer money to a verification safe account."
-                )
-            )
-
-            RegionPreset.IN -> listOf(
-                SampleScam(
-                    id = "courier",
-                    title = "India Post / KYC SMS",
-                    subtitle = "Fake address update link",
-                    text = "India Post: Your parcel could not be delivered due to incomplete address. Update within 12 hours at https://bit.ly/indiapost-kyc-top"
-                ),
-                SampleScam(
-                    id = "bank",
-                    title = "Bank KYC / OTP Alert",
-                    subtitle = "Account blocked scare",
-                    text = "URGENT: Your SBI/HDFC KYC is expiring today and electricity will be disconnected today. Share 6-digit OTP code or verify at http://kyc-update-bank.top/login"
-                ),
-                SampleScam(
-                    id = "buyer",
-                    title = "UPI Marketplace Buyer",
-                    subtitle = "Fake QR / collect request",
-                    text = "Hi, I am buying your item now. Scan this UPI QR code and enter your PIN to receive the payment immediately."
-                )
-            )
-
-            else -> SampleScams
-        }
-    }
-}
-
-val SampleScams = listOf(
-    SampleScam(
-        id = "courier",
-        title = "Delivery Fee SMS",
-        subtitle = "Fake parcel hold link",
-        text = "USPS Notice: Your package could not be delivered due to an incomplete address. " +
-            "Update your address within 12 hours or it will be returned to sender. " +
-            "Pay small \$1.99 redelivery fee here: https://bit.ly/3x-usps-track-top"
-    ),
-    SampleScam(
-        id = "bank",
-        title = "Urgent Bank OTP",
-        subtitle = "Account locked scare",
-        text = "URGENT ALERT: Suspicious login detected on your bank account from a new device. " +
-            "Your account will be permanently suspended in 30 minutes. Reply with the 6-digit OTP code " +
-            "or verify immediately at http://secure-bank-verify.top/login?id=49102"
-    ),
-    SampleScam(
-        id = "buyer",
-        title = "Marketplace Buyer",
-        subtitle = "Overpayment + courier trick",
-        text = "Hi, I want to buy your sofa right away for asking price! I am traveling so my cousin's " +
-            "FedEx courier will pick it up. I already sent payment via PayID/Zelle — check your email spam " +
-            "folder and send \$150 insurance fee to the courier to release the funds."
-    )
-)

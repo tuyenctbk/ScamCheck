@@ -18,9 +18,11 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -33,11 +35,15 @@ import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Shield
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -63,6 +69,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.data.AppEventType
 import com.example.data.AppGrowthHelper
@@ -104,7 +111,19 @@ class MainActivity : ComponentActivity() {
     private var pendingShortcutAction by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
+
+        splashScreen.setKeepOnScreenCondition { !viewModel.hasLoadedPreferences.value }
+        splashScreen.setOnExitAnimationListener { splashViewProvider ->
+            splashViewProvider.view.animate()
+                .alpha(0f)
+                .scaleX(1.04f)
+                .scaleY(1.04f)
+                .setDuration(260L)
+                .withEndAction { splashViewProvider.remove() }
+                .start()
+        }
 
         // STEP 1: Mandatory App Check init with launch intent BEFORE Compose UI or ViewModels.
         configureAppCheck(this, intent)
@@ -361,27 +380,43 @@ private fun ScamCheckApp(
                 snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
                 bottomBar = {
                     if (!useRail && !showingVerdict && !showingSetupWizard && !showingScamGuide) {
-                        NavigationBar {
-                            AppTab.entries.forEach { tab ->
-                                val selected = currentTab == tab
-                                NavigationBarItem(
-                                    selected = selected,
-                                    onClick = {
-                                        currentTab = tab
-                                        showScamGuide = false
-                                        if (tab != AppTab.CHECK && analysisState is AnalysisUiState.Ready) {
-                                            viewModel.resetAnalysis()
-                                        }
-                                    },
-                                    icon = {
-                                        Icon(
-                                            imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
-                                            contentDescription = stringResource(tab.labelRes)
-                                        )
-                                    },
-                                    label = { Text(stringResource(tab.labelRes)) },
-                                    modifier = Modifier.testTag(tab.testTag)
-                                )
+                        Column {
+                            HorizontalDivider(
+                                thickness = 1.dp,
+                                color = MaterialTheme.colorScheme.outlineVariant
+                            )
+                            NavigationBar(
+                                containerColor = MaterialTheme.colorScheme.surface,
+                                tonalElevation = 0.dp
+                            ) {
+                                AppTab.entries.forEach { tab ->
+                                    val selected = currentTab == tab
+                                    NavigationBarItem(
+                                        selected = selected,
+                                        onClick = {
+                                            currentTab = tab
+                                            showScamGuide = false
+                                            if (tab != AppTab.CHECK && analysisState is AnalysisUiState.Ready) {
+                                                viewModel.resetAnalysis()
+                                            }
+                                        },
+                                        colors = NavigationBarItemDefaults.colors(
+                                            selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                            selectedTextColor = MaterialTheme.colorScheme.primary,
+                                            indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                        ),
+                                        icon = {
+                                            Icon(
+                                                imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
+                                                contentDescription = stringResource(tab.labelRes)
+                                            )
+                                        },
+                                        label = { Text(stringResource(tab.labelRes)) },
+                                        modifier = Modifier.testTag(tab.testTag)
+                                    )
+                                }
                             }
                         }
                     }
@@ -393,7 +428,9 @@ private fun ScamCheckApp(
                         .padding(innerPadding)
                 ) {
                     if (useRail && !showingVerdict && !showingSetupWizard && !showingScamGuide) {
-                        NavigationRail {
+                        NavigationRail(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ) {
                             AppTab.entries.forEach { tab ->
                                 val selected = currentTab == tab
                                 NavigationRailItem(
@@ -405,6 +442,13 @@ private fun ScamCheckApp(
                                             viewModel.resetAnalysis()
                                         }
                                     },
+                                    colors = NavigationRailItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant
+                                    ),
                                     icon = {
                                         Icon(
                                             imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
@@ -428,8 +472,9 @@ private fun ScamCheckApp(
                     AnimatedContent(
                         targetState = screenRouteKey,
                         transitionSpec = {
-                            fadeIn(animationSpec = tween(220)) togetherWith
-                                fadeOut(animationSpec = tween(180))
+                            (fadeIn(animationSpec = tween(240)) +
+                                slideInVertically(animationSpec = tween(240)) { it / 28 }) togetherWith
+                                fadeOut(animationSpec = tween(170))
                         },
                         label = "main_screen_transition",
                         modifier = Modifier.weight(1f)
@@ -441,7 +486,7 @@ private fun ScamCheckApp(
                                     onSkip = {
                                         viewModel.skipSetupWizard()
                                     },
-                                    onComplete = { familyName, familyPhone, backupName, backupPhone, region, lang, runSample ->
+                                    onComplete = { familyName, familyPhone, backupName, backupPhone, region, lang ->
                                         currentTab = AppTab.CHECK
                                         viewModel.completeSetupWizard(
                                             familyName = familyName,
@@ -449,8 +494,7 @@ private fun ScamCheckApp(
                                             backupFamilyName = backupName,
                                             backupFamilyPhone = backupPhone,
                                             region = region,
-                                            verdictLanguage = lang,
-                                            runSampleAfter = runSample
+                                            verdictLanguage = lang
                                         )
                                     },
                                     onShowMessage = { msg -> viewModel.showMessage(msg) }
@@ -541,7 +585,11 @@ private fun ScamCheckApp(
                                     SettingsLockGate(
                                         preferences = preferences,
                                         onUnlocked = { settingsUnlocked = true },
-                                        onResetPinCleared = { viewModel.clearGuardianPin() },
+                                        onResetPinCleared = {
+                                            viewModel.clearGuardianPin(
+                                                localizedResources.getString(R.string.guardian_reset_success_toast)
+                                            )
+                                        },
                                         onOpenScamGuide = { showScamGuide = true }
                                     )
                                 } else {
@@ -573,28 +621,47 @@ private fun ScamCheckApp(
                                         onRateApp = {
                                             val act = context as? Activity
                                             if (act != null) {
-                                                AppGrowthHelper.launchInAppReviewOrStore(act, fallbackToStoreOnError = true) {}
+                                                AppGrowthHelper.launchInAppReviewOrStore(
+                                                    activity = act,
+                                                    fallbackToStoreOnError = true
+                                                ) { opened ->
+                                                    if (opened) {
+                                                        viewModel.showMessage(
+                                                            localizedResources.getString(R.string.settings_rate_thanks_toast)
+                                                        )
+                                                    }
+                                                }
                                             }
                                         },
                                         onCheckUpdates = {
                                             viewModel.manualCheckForUpdate { updateInfo ->
-                                                if (updateInfo == null) {
-                                                    viewModel.showMessage(
-                                                        localizedResources.getString(R.string.settings_update_latest_toast)
-                                                    )
-                                                } else {
-                                                    viewModel.showMessage(
-                                                        localizedResources.getString(
-                                                            R.string.settings_update_available_toast,
-                                                            updateInfo.availableVersionCode
+                                                when {
+                                                    updateInfo == null -> {
+                                                        viewModel.showMessage(
+                                                            localizedResources.getString(R.string.settings_update_unavailable_toast)
                                                         )
-                                                    )
-                                                    AppGrowthHelper.openPlayStoreListing(context)
+                                                    }
+                                                    !updateInfo.isUpdateAvailable -> {
+                                                        viewModel.showMessage(
+                                                            localizedResources.getString(R.string.settings_update_latest_toast)
+                                                        )
+                                                    }
+                                                    else -> {
+                                                        viewModel.showMessage(
+                                                            localizedResources.getString(
+                                                                R.string.settings_update_available_toast,
+                                                                updateInfo.availableVersionCode
+                                                            )
+                                                        )
+                                                        AppGrowthHelper.openPlayStoreListing(context)
+                                                    }
                                                 }
                                             }
                                         },
                                         onClearEventLog = {
-                                            viewModel.clearEventLog()
+                                            viewModel.clearEventLog(
+                                                localizedResources.getString(R.string.settings_activity_log_cleared_toast)
+                                            )
                                         }
                                     )
                                 }

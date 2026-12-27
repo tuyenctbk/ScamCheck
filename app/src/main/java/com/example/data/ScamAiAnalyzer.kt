@@ -352,7 +352,14 @@ STRICT SAFETY RULES:
         baseline: ScanReport,
         source: AnalysisSource
     ): ScanReport {
-        val json = JSONObject(rawJson)
+        val cleanedJson = rawJson
+            .trim()
+            .removePrefix("```json")
+            .removePrefix("```JSON")
+            .removePrefix("```")
+            .removeSuffix("```")
+            .trim()
+        val json = JSONObject(cleanedJson)
         val verdict = VerdictLevel.fromStorage(json.optString("verdict"))
         val rawHeadline = json.optString("headline").trim()
         // Enforce cautious Green wording even if model deviates
@@ -427,6 +434,8 @@ STRICT SAFETY RULES:
         val msg = e.message.orEmpty()
         val lower = msg.lowercase()
         return when {
+            "firebaseapp" in lower || "not initialized" in lower ->
+                "Cloud AI is not configured on this device — showing your instant on-device scan instead."
             "app check" in lower || "403" in lower ->
                 "AI verification (App Check) was rejected (403). Your instant on-device scan is ready below."
             "429" in lower || "quota" in lower || "resource_exhausted" in lower ->

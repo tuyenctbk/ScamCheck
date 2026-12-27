@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ScamCheck.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#11161A</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_shield</item>
+        <item name="windowSplashScreenIconBackgroundColor">#1B4F63</item>
+        <item name="postSplashScreenTheme">@style/Theme.MyApplication</item>
+    </style>
+</resources>

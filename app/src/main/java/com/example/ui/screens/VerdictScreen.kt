@@ -1,12 +1,21 @@
 package com.example.ui.screens
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -79,8 +88,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -271,6 +282,11 @@ fun VerdictScreen(
 
                     val whyLabel = stringResource(R.string.section_why)
                     val nextLabel = stringResource(R.string.section_next_steps)
+                    val whatsappMissingToast = stringResource(R.string.verdict_whatsapp_missing_toast)
+                    val whatsappFailedToast = stringResource(R.string.verdict_whatsapp_failed_toast)
+                    val smsMissingToast = stringResource(R.string.verdict_sms_missing_toast)
+                    val promptCopiedToast = stringResource(R.string.verdict_prompt_copied_toast)
+                    val promptLabel = stringResource(R.string.verdict_prompt_label)
 
                     ReportContent(
                         report = state.report,
@@ -332,7 +348,7 @@ fun VerdictScreen(
                             ) {
                                 MessagingResult.Opened -> onTrackEvent(AppEventType.FAMILY_SHARED, "whatsapp")
                                 MessagingResult.AppNotFound -> {
-                                    onShowMessage("WhatsApp isn't installed — opening share menu instead.")
+                                    onShowMessage(whatsappMissingToast)
                                     ShareHelper.shareToFamily(
                                         context,
                                         state.report,
@@ -343,7 +359,7 @@ fun VerdictScreen(
                                     onTrackEvent(AppEventType.FAMILY_SHARED, "share_sheet")
                                 }
                                 MessagingResult.Failed -> {
-                                    onShowMessage("Could not open WhatsApp — try SMS or Share Screenshot.")
+                                    onShowMessage(whatsappFailedToast)
                                 }
                             }
                         },
@@ -359,7 +375,7 @@ fun VerdictScreen(
                             ) {
                                 MessagingResult.Opened -> onTrackEvent(AppEventType.FAMILY_SHARED, "sms")
                                 MessagingResult.AppNotFound, MessagingResult.Failed -> {
-                                    onShowMessage("No SMS app available — opening share menu instead.")
+                                    onShowMessage(smsMissingToast)
                                     ShareHelper.shareToFamily(
                                         context,
                                         state.report,
@@ -387,8 +403,8 @@ fun VerdictScreen(
                                 region = preferences.region,
                                 language = preferences.verdictLanguage
                             )
-                            ShareHelper.copyToClipboard(context, "ScamCheck Prompt", prompt)
-                            onShowMessage("Ready-made scam-check prompt copied.")
+                            ShareHelper.copyToClipboard(context, promptLabel, prompt)
+                            onShowMessage(promptCopiedToast)
                         },
                         onRetryAi = onRetryAi,
                         onFlagReport = onFlagReport,
@@ -410,13 +426,35 @@ private fun AnalyzingView(
     stage: AnalysisStage,
     previewText: String
 ) {
-    val pulse = rememberInfiniteTransition(label = "shield_pulse")
-    val scale by pulse.animateFloat(
-        initialValue = 0.94f,
-        targetValue = 1.06f,
-        animationSpec = infiniteRepeatable(tween(900), RepeatMode.Reverse),
-        label = "scale"
+    val infinite = rememberInfiniteTransition(label = "shield_radar")
+    val pulseScale by infinite.animateFloat(
+        initialValue = 0.95f,
+        targetValue = 1.05f,
+        animationSpec = infiniteRepeatable(tween(900, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        label = "pulse_scale"
     )
+    val ripple1 by infinite.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(tween(1800, easing = LinearEasing), RepeatMode.Restart),
+        label = "ripple_1"
+    )
+    val ripple2 by infinite.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1800, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+            initialStartOffset = androidx.compose.animation.core.StartOffset(900)
+        ),
+        label = "ripple_2"
+    )
+
+    val stageIndex = when (stage) {
+        AnalysisStage.READING_IMAGE -> 0
+        AnalysisStage.TRACING_LINKS -> 1
+        AnalysisStage.RUNNING_AI, AnalysisStage.SWITCHING_BACKUP -> 2
+    }
 
     Column(
         modifier = Modifier
@@ -426,25 +464,52 @@ private fun AnalyzingView(
         verticalArrangement = Arrangement.Center
     ) {
         Box(
-            modifier = Modifier
-                .scale(scale)
-                .size(104.dp)
-                .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+            modifier = Modifier.size(156.dp),
             contentAlignment = Alignment.Center
         ) {
-            CircularProgressIndicator(
-                modifier = Modifier.size(104.dp),
-                strokeWidth = 4.dp,
-                color = MaterialTheme.colorScheme.primary
+            Box(
+                modifier = Modifier
+                    .size(104.dp)
+                    .graphicsLayer {
+                        val s = 1f + ripple1 * 0.55f
+                        scaleX = s
+                        scaleY = s
+                        alpha = (1f - ripple1) * 0.28f
+                    }
+                    .background(MaterialTheme.colorScheme.primary, CircleShape)
             )
-            Icon(
-                imageVector = Icons.Outlined.Shield,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(46.dp)
+            Box(
+                modifier = Modifier
+                    .size(104.dp)
+                    .graphicsLayer {
+                        val s = 1f + ripple2 * 0.55f
+                        scaleX = s
+                        scaleY = s
+                        alpha = (1f - ripple2) * 0.28f
+                    }
+                    .background(MaterialTheme.colorScheme.primary, CircleShape)
             )
+            Box(
+                modifier = Modifier
+                    .scale(pulseScale)
+                    .size(104.dp)
+                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator(
+                    modifier = Modifier.size(104.dp),
+                    strokeWidth = 4.dp,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Icon(
+                    imageVector = Icons.Outlined.Shield,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(46.dp)
+                )
+            }
         }
-        Spacer(modifier = Modifier.height(28.dp))
+        Spacer(modifier = Modifier.height(24.dp))
         Text(
             text = stringResource(R.string.analyzing_title),
             style = MaterialTheme.typography.headlineSmall,
@@ -452,17 +517,49 @@ private fun AnalyzingView(
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.height(10.dp))
-        Text(
-            text = when (stage) {
-                AnalysisStage.READING_IMAGE -> stringResource(R.string.analyzing_ocr)
-                AnalysisStage.TRACING_LINKS -> stringResource(R.string.analyzing_links)
-                AnalysisStage.RUNNING_AI -> stringResource(R.string.analyzing_ai)
-                AnalysisStage.SWITCHING_BACKUP -> stringResource(R.string.analyzing_fallback)
-            },
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center
-        )
+        AnimatedContent(
+            targetState = stage,
+            transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) },
+            label = "analyzing_stage_text"
+        ) { currentStage ->
+            Text(
+                text = when (currentStage) {
+                    AnalysisStage.READING_IMAGE -> stringResource(R.string.analyzing_ocr)
+                    AnalysisStage.TRACING_LINKS -> stringResource(R.string.analyzing_links)
+                    AnalysisStage.RUNNING_AI -> stringResource(R.string.analyzing_ai)
+                    AnalysisStage.SWITCHING_BACKUP -> stringResource(R.string.analyzing_fallback)
+                },
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center
+            )
+        }
+        Spacer(modifier = Modifier.height(20.dp))
+        // Clean 3-step visual progress dots
+        Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            listOf(
+                stringResource(R.string.analyzing_step_ocr),
+                stringResource(R.string.analyzing_step_links),
+                stringResource(R.string.analyzing_step_check)
+            ).forEachIndexed { idx, label ->
+                val active = idx <= stageIndex
+                Surface(
+                    shape = RoundedCornerShape(50),
+                    color = if (active) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant
+                ) {
+                    Text(
+                        text = label,
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = if (idx == stageIndex) FontWeight.Bold else FontWeight.Medium,
+                        color = if (active) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                    )
+                }
+            }
+        }
         if (previewText.isNotBlank()) {
             Spacer(modifier = Modifier.height(20.dp))
             Surface(
@@ -558,13 +655,37 @@ private fun ReportContent(
             RepeatScammerBanner(match = repeatMatch)
         }
 
-        // 1. Traffic-Light Hero Verdict Card
+        // 1. Traffic-Light Hero Verdict Card with spring entrance + subtle alert pulse on RED
+        val entranceScale = remember(report.id, report.timestampMs) { Animatable(0.94f) }
+        val entranceAlpha = remember(report.id, report.timestampMs) { Animatable(0f) }
+        LaunchedEffect(report.id, report.timestampMs) {
+            entranceAlpha.animateTo(1f, tween(220))
+        }
+        LaunchedEffect(report.id, report.timestampMs) {
+            entranceScale.animateTo(
+                1f,
+                spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow)
+            )
+        }
+        val redPulse = rememberInfiniteTransition(label = "red_icon_pulse").animateFloat(
+            initialValue = 1f,
+            targetValue = 1.07f,
+            animationSpec = infiniteRepeatable(tween(950, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+            label = "red_scale"
+        )
+        val redIconScale = if (report.verdict == VerdictLevel.RED) redPulse.value else 1f
+
         Card(
             shape = MaterialTheme.shapes.extraLarge,
             colors = CardDefaults.cardColors(containerColor = container),
             border = BorderStroke(2.dp, solid.copy(alpha = 0.55f)),
             modifier = Modifier
                 .fillMaxWidth()
+                .graphicsLayer {
+                    scaleX = entranceScale.value
+                    scaleY = entranceScale.value
+                    alpha = entranceAlpha.value
+                }
                 .testTag("verdict_banner_card")
         ) {
             Column(
@@ -599,7 +720,7 @@ private fun ReportContent(
                         color = verdictColors.offlineBadgeBg
                     ) {
                         Text(
-                            text = report.source.localizedLabel(isVi),
+                            text = stringResource(report.source.labelRes()),
                             style = MaterialTheme.typography.labelSmall,
                             color = verdictColors.offlineBadgeText,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
@@ -615,7 +736,9 @@ private fun ReportContent(
                         imageVector = icon,
                         contentDescription = report.verdict.storageValue,
                         tint = solid,
-                        modifier = Modifier.size(48.dp)
+                        modifier = Modifier
+                            .size(48.dp)
+                            .scale(redIconScale)
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -744,6 +867,7 @@ private fun ReportContent(
                     Button(
                         onClick = onWhatsAppFamily,
                         shape = MaterialTheme.shapes.medium,
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = verdictColors.greenSolid
                         ),
@@ -755,7 +879,7 @@ private fun ReportContent(
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.Chat,
                             contentDescription = null,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
@@ -764,13 +888,16 @@ private fun ReportContent(
                             } else {
                                 stringResource(R.string.action_whatsapp_default)
                             },
-                            maxLines = 1
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }
 
                     Button(
                         onClick = onSmsFamily,
                         shape = MaterialTheme.shapes.medium,
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 10.dp),
                         colors = ButtonDefaults.buttonColors(
                             containerColor = MaterialTheme.colorScheme.primary
                         ),
@@ -782,7 +909,7 @@ private fun ReportContent(
                         Icon(
                             imageVector = Icons.Outlined.Sms,
                             contentDescription = null,
-                            modifier = Modifier.size(20.dp)
+                            modifier = Modifier.size(18.dp)
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
@@ -791,7 +918,9 @@ private fun ReportContent(
                             } else {
                                 stringResource(R.string.action_sms_default)
                             },
-                            maxLines = 1
+                            style = MaterialTheme.typography.labelLarge,
+                            maxLines = 1,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -855,7 +984,7 @@ private fun ReportContent(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "Details: $detail",
+                                text = stringResource(R.string.verdict_error_details, detail),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.padding(10.dp)
@@ -1122,7 +1251,10 @@ private fun ReportContent(
                         }
                         Icon(
                             imageVector = if (showRecovery) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                            contentDescription = if (showRecovery) "Collapse recovery steps" else "Expand recovery steps",
+                            contentDescription = stringResource(
+                                if (showRecovery) R.string.verdict_collapse_recovery_desc
+                                else R.string.verdict_expand_recovery_desc
+                            ),
                             tint = onContainer
                         )
                     }
@@ -1223,10 +1355,11 @@ private fun ReportContent(
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
             Column(modifier = Modifier.fillMaxWidth()) {
+                val noTextFound = stringResource(R.string.verdict_no_text_found)
                 val activeText = if (showRawText) {
-                    report.extractedText.ifBlank { "No text found." }
+                    report.extractedText.ifBlank { noTextFound }
                 } else {
-                    report.redactedText.ifBlank { "No text found." }
+                    report.redactedText.ifBlank { noTextFound }
                 }
                 val (highlighted, highlightCount) = remember(activeText, report.links, verdictColors) {
                     RiskHighlighter.buildHighlightedText(
@@ -1268,7 +1401,10 @@ private fun ReportContent(
                     }
                     Icon(
                         imageVector = if (showExtracted) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
-                        contentDescription = if (showExtracted) "Collapse" else "Expand"
+                        contentDescription = stringResource(
+                            if (showExtracted) R.string.verdict_collapse_desc
+                            else R.string.verdict_expand_desc
+                        )
                     )
                 }
 
@@ -1283,7 +1419,7 @@ private fun ReportContent(
                         if (file != null) {
                             AsyncImage(
                                 model = file,
-                                contentDescription = "Checked screenshot preview",
+                                contentDescription = stringResource(R.string.verdict_checked_screenshot_desc),
                                 contentScale = ContentScale.Crop,
                                 modifier = Modifier
                                     .fillMaxWidth()
@@ -1454,7 +1590,10 @@ private fun LinkFindingRow(
             ) {
                 Icon(
                     imageVector = if (link.isQrCode) Icons.Outlined.QrCode2 else Icons.Outlined.Link,
-                    contentDescription = if (link.isQrCode) "QR code" else "Link",
+                    contentDescription = stringResource(
+                        if (link.isQrCode) R.string.verdict_qr_icon_desc
+                        else R.string.verdict_link_icon_desc
+                    ),
                     tint = badgeColor,
                     modifier = Modifier.size(20.dp)
                 )
@@ -1464,7 +1603,7 @@ private fun LinkFindingRow(
                     stringResource(R.string.verdict_link_label)
                 }
                 Text(
-                    text = "$kindLabel • ${link.riskLevel.storageValue}",
+                    text = "$kindLabel • ${stringResource(link.riskLevel.labelRes())}",
                     style = MaterialTheme.typography.labelSmall,
                     color = badgeColor,
                     fontWeight = FontWeight.Bold
@@ -1513,7 +1652,7 @@ private fun LinkFindingRow(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Text(
-                            text = "${stringResource(R.string.verdict_revealed_destination_label)} • ${resolvedRisk.storageValue}",
+                            text = "${stringResource(R.string.verdict_revealed_destination_label)} • ${stringResource(resolvedRisk.labelRes())}",
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = resolvedAccent
@@ -1624,7 +1763,7 @@ private fun FlagResultDialog(
                 OutlinedTextField(
                     value = note,
                     onValueChange = { note = it },
-                    label = { Text("Optional note") },
+                    label = { Text(stringResource(R.string.report_note_label)) },
                     maxLines = 3,
                     modifier = Modifier.fillMaxWidth()
                 )

@@ -1,8 +1,12 @@
 package com.example.ui.screens
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,12 +38,9 @@ import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.rounded.AddPhotoAlternate
 import androidx.compose.material.icons.rounded.Call
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.LocalShipping
 import androidx.compose.material.icons.rounded.PhoneInTalk
-import androidx.compose.material.icons.rounded.PhonelinkLock
 import androidx.compose.material.icons.rounded.PhotoCamera
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -80,8 +81,6 @@ import coil.compose.AsyncImage
 import com.example.R
 import com.example.data.EngineMode
 import com.example.data.SafeHotlinesRepository
-import com.example.data.SampleScam
-import com.example.data.SampleScamCatalog
 import com.example.data.ShareHelper
 import com.example.data.UserPreferences
 import com.example.data.VerdictLanguage
@@ -188,7 +187,7 @@ fun HomeScreen(
                             } else {
                                 Icons.Outlined.Public
                             },
-                            contentDescription = "Active check mode",
+                            contentDescription = stringResource(R.string.home_active_mode_desc),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.size(16.dp)
                         )
@@ -211,20 +210,38 @@ fun HomeScreen(
                 shape = MaterialTheme.shapes.large,
                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
             ) {
                 Column(modifier = Modifier.fillMaxWidth()) {
-                    AsyncImage(
-                        model = R.drawable.img_hero_shield_1798277026916,
-                        contentDescription = stringResource(R.string.home_hero_desc),
-                        placeholder = previewPainter,
-                        error = previewPainter,
-                        contentScale = ContentScale.Crop,
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(16f / 7.2f)
                             .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp))
-                    )
+                    ) {
+                        AsyncImage(
+                            model = R.drawable.img_hero_shield_1798277026916,
+                            contentDescription = stringResource(R.string.home_hero_desc),
+                            placeholder = previewPainter,
+                            error = previewPainter,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(36.dp)
+                                .align(Alignment.BottomCenter)
+                                .background(
+                                    Brush.verticalGradient(
+                                        colors = listOf(
+                                            Color.Transparent,
+                                            MaterialTheme.colorScheme.surface.copy(alpha = 0.85f)
+                                        )
+                                    )
+                                )
+                        )
+                    }
                     Column(
                         modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -244,7 +261,11 @@ fun HomeScreen(
             }
 
             // Clipboard Quick Check Card
-            if (clipboardAvailable && !clipboardDismissed) {
+            AnimatedVisibility(
+                visible = clipboardAvailable && !clipboardDismissed,
+                enter = fadeIn() + expandVertically(),
+                exit = fadeOut() + shrinkVertically()
+            ) {
                 Surface(
                     shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.72f),
@@ -309,7 +330,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Rounded.Close,
-                                contentDescription = "Dismiss clipboard tip",
+                                contentDescription = stringResource(R.string.home_dismiss_clipboard_desc),
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer
                             )
                         }
@@ -559,7 +580,7 @@ fun HomeScreen(
                         ) {
                             Icon(
                                 imageVector = Icons.Outlined.ContentPaste,
-                                contentDescription = "Paste from clipboard",
+                                contentDescription = stringResource(R.string.home_paste_clipboard_desc),
                                 modifier = Modifier.size(18.dp)
                             )
                             Spacer(modifier = Modifier.width(6.dp))
@@ -584,7 +605,7 @@ fun HomeScreen(
                                 ) {
                                     Icon(
                                         imageVector = Icons.Rounded.Close,
-                                        contentDescription = "Clear text"
+                                        contentDescription = stringResource(R.string.home_clear_text_desc)
                                     )
                                 }
                             }
@@ -622,38 +643,6 @@ fun HomeScreen(
                         Text(
                             text = stringResource(R.string.home_analyze_text),
                             style = MaterialTheme.typography.labelLarge
-                        )
-                    }
-                }
-            }
-
-            // Try Realistic Examples (localized by language & region)
-            val regionalSamples = remember(preferences.region, preferences.verdictLanguage) {
-                SampleScamCatalog.forContext(
-                    region = preferences.region,
-                    language = preferences.verdictLanguage
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = stringResource(R.string.home_try_sample_label),
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 4.dp)
-                )
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    regionalSamples.forEach { sample ->
-                        SampleScamCard(
-                            sample = sample,
-                            onClick = {
-                                onTextInputChange(sample.text)
-                                onAnalyzeText(sample.text)
-                            }
                         )
                     }
                 }
@@ -778,61 +767,5 @@ private fun HomeToolGridTile(
             modifier = modifier,
             content = tileContent
         )
-    }
-}
-
-@Composable
-private fun SampleScamCard(
-    sample: SampleScam,
-    onClick: () -> Unit
-) {
-    val icon = when (sample.id) {
-        "courier" -> Icons.Rounded.LocalShipping
-        "bank" -> Icons.Rounded.PhonelinkLock
-        else -> Icons.Rounded.Storefront
-    }
-    Surface(
-        onClick = onClick,
-        shape = MaterialTheme.shapes.medium,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        modifier = Modifier
-            .width(176.dp)
-            .testTag("sample_${sample.id}_card")
-    ) {
-        Column(
-            modifier = Modifier.padding(14.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(36.dp)
-                    .background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = sample.title,
-                    style = MaterialTheme.typography.titleSmall,
-                    color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Text(
-                    text = sample.subtitle,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
     }
 }

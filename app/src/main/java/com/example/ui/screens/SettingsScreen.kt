@@ -58,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -107,6 +108,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var familyName by remember { mutableStateOf(preferences.familyName) }
     var familyPhone by remember { mutableStateOf(preferences.familyPhone) }
     var backupFamilyName by remember { mutableStateOf(preferences.backupFamilyName) }
@@ -130,7 +132,7 @@ fun SettingsScreen(
                 if (picked.name.isNotBlank()) familyName = picked.name
                 if (picked.phone.isNotBlank()) familyPhone = picked.phone
                 onShowMessage(
-                    context.getString(
+                    resources.getString(
                         R.string.pick_contact_loaded_toast,
                         picked.name.ifBlank { picked.phone }
                     )
@@ -150,7 +152,7 @@ fun SettingsScreen(
                 if (picked.name.isNotBlank()) backupFamilyName = picked.name
                 if (picked.phone.isNotBlank()) backupFamilyPhone = picked.phone
                 onShowMessage(
-                    context.getString(
+                    resources.getString(
                         R.string.pick_contact_loaded_toast,
                         picked.name.ifBlank { picked.phone }
                     )
@@ -486,13 +488,13 @@ fun SettingsScreen(
                             FilterChip(
                                 selected = preferences.region == preset,
                                 onClick = { onSelectRegion(preset) },
-                                label = { Text(preset.displayName) },
+                                label = { Text(stringResource(preset.displayNameRes())) },
                                 modifier = Modifier.testTag("region_${preset.code.lowercase()}")
                             )
                         }
                     }
                     Text(
-                        text = preferences.region.contextHint,
+                        text = stringResource(preferences.region.contextHintRes()),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -541,7 +543,15 @@ fun SettingsScreen(
                             FilterChip(
                                 selected = preferences.verdictLanguage == lang,
                                 onClick = { onSelectVerdictLanguage(lang) },
-                                label = { Text(lang.displayName) },
+                                label = {
+                                    Text(
+                                        if (lang == VerdictLanguage.AUTO) {
+                                            stringResource(R.string.lang_auto_phone)
+                                        } else {
+                                            lang.displayName
+                                        }
+                                    )
+                                },
                                 modifier = Modifier.testTag("settings_lang_${lang.code.lowercase()}")
                             )
                         }

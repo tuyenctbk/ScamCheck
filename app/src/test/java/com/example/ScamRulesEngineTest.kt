@@ -212,19 +212,19 @@ class ScamRulesEngineTest {
     }
 
     @Test
-    fun sampleScamCatalog_providesVietnameseAndRegionalSamples() {
-        val viSamples = com.example.data.SampleScamCatalog.forContext(
-            region = com.example.data.RegionPreset.VN,
-            language = com.example.data.VerdictLanguage.VI
+    fun vietnameseScamPatterns_flagCourierBankAndPoliceRed() {
+        val messages = listOf(
+            "GHN THÔNG BÁO: Đơn hàng của bạn bị giữ tại kho do thiếu địa chỉ. Thanh toán phí giao lại 15.000đ tại https://bit.ly/ghn-xac-nhan-top",
+            "KHẨN CẤP Vietcombank: Tài khoản sẽ bị khóa sau 30 phút nếu không gửi mã OTP 6 số tại http://vcb-verify-secure.top/login",
+            "Người gọi tự xưng công an điều tra VNeID yêu cầu gọi video xác minh, không được cúp máy và chuyển tiền sang tài khoản an toàn."
         )
-        assertEquals(3, viSamples.size)
-        viSamples.forEach { sample ->
+        messages.forEach { msg ->
             val report = ScamRulesEngine.analyzeOffline(
-                extractedText = sample.text,
+                extractedText = msg,
                 region = com.example.data.RegionPreset.VN,
                 language = com.example.data.VerdictLanguage.VI
             )
-            assertEquals("Vietnamese sample ${sample.id} should flag RED", VerdictLevel.RED, report.verdict)
+            assertEquals("Vietnamese scam message should flag RED: $msg", VerdictLevel.RED, report.verdict)
         }
     }
 

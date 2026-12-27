@@ -60,6 +60,7 @@ import com.example.data.VerdictLanguage
 
 data class CallerTacticChip(
     val id: String,
+    val labelRes: Int,
     val labelEn: String,
     val labelVi: String,
     val analysisPhraseEn: String,
@@ -73,6 +74,7 @@ object PhoneCallScriptBuilder {
     val tactics: List<CallerTacticChip> = listOf(
         CallerTacticChip(
             id = "police_gov",
+            labelRes = R.string.tactic_police_gov,
             labelEn = "Claimed to be Police / Gov / VNeID",
             labelVi = "Tự xưng Công an / Tòa án / VNeID",
             analysisPhraseEn = "Caller claimed to be police, court, or government / VNeID officer threatening arrest or legal trouble.",
@@ -80,6 +82,7 @@ object PhoneCallScriptBuilder {
         ),
         CallerTacticChip(
             id = "bank_locked",
+            labelRes = R.string.tactic_bank_locked,
             labelEn = "Claimed to be Bank / Locked Card",
             labelVi = "Tự xưng Ngân hàng / Khóa thẻ",
             analysisPhraseEn = "Caller claimed to be my bank warning my account or card is locked or hacked.",
@@ -87,6 +90,7 @@ object PhoneCallScriptBuilder {
         ),
         CallerTacticChip(
             id = "otp_pin",
+            labelRes = R.string.tactic_otp_pin,
             labelEn = "Asked for OTP / PIN / Password",
             labelVi = "Hỏi mã OTP / PIN / Mật khẩu",
             analysisPhraseEn = "Caller asked for a 6-digit OTP code, bank PIN, password, or biometric update.",
@@ -94,6 +98,7 @@ object PhoneCallScriptBuilder {
         ),
         CallerTacticChip(
             id = "safe_account",
+            labelRes = R.string.tactic_safe_account,
             labelEn = "Move money to 'safe account'",
             labelVi = "Chuyển tiền sang 'tài khoản an toàn'",
             analysisPhraseEn = "Caller asked me to transfer money to a 'safe account' or 'verification account' for protection.",
@@ -101,6 +106,7 @@ object PhoneCallScriptBuilder {
         ),
         CallerTacticChip(
             id = "remote_video",
+            labelRes = R.string.tactic_remote_video,
             labelEn = "Asked to install app / video call",
             labelVi = "Bảo cài app lạ / gọi video",
             analysisPhraseEn = "Caller asked me to install AnyDesk/remote app or join a video call to show my face and ID.",
@@ -108,6 +114,7 @@ object PhoneCallScriptBuilder {
         ),
         CallerTacticChip(
             id = "stay_secret",
+            labelRes = R.string.tactic_stay_secret,
             labelEn = "Told me not to hang up or tell family",
             labelVi = "Dặn giữ máy, không báo người thân",
             analysisPhraseEn = "Caller told me to stay on the line, do not hang up, and keep it secret from my family.",
@@ -286,7 +293,7 @@ fun PhoneCallCheckSheet(
                         onClick = {
                             if (selected) selectedIds.remove(tactic.id) else selectedIds.add(tactic.id)
                         },
-                        label = { Text(tactic.label(isVi)) },
+                        label = { Text(stringResource(tactic.labelRes)) },
                         modifier = Modifier.testTag("call_tactic_${tactic.id}")
                     )
                 }

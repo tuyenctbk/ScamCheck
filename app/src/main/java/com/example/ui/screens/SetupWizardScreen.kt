@@ -39,7 +39,6 @@ import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Contacts
 import androidx.compose.material.icons.rounded.FamilyRestroom
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -62,6 +61,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -87,13 +87,13 @@ fun SetupWizardScreen(
         backupFamilyName: String,
         backupFamilyPhone: String,
         region: RegionPreset,
-        verdictLanguage: VerdictLanguage,
-        runSampleAfter: Boolean
+        verdictLanguage: VerdictLanguage
     ) -> Unit,
     onShowMessage: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     var step by remember { mutableIntStateOf(1) }
     var familyName by remember { mutableStateOf(initialPreferences.familyName) }
     var familyPhone by remember { mutableStateOf(initialPreferences.familyPhone) }
@@ -121,7 +121,7 @@ fun SetupWizardScreen(
                 if (picked.name.isNotBlank()) familyName = picked.name
                 if (picked.phone.isNotBlank()) familyPhone = picked.phone
                 onShowMessage(
-                    context.getString(
+                    resources.getString(
                         R.string.pick_contact_loaded_toast,
                         picked.name.ifBlank { picked.phone }
                     )
@@ -141,7 +141,7 @@ fun SetupWizardScreen(
                 if (picked.name.isNotBlank()) backupFamilyName = picked.name
                 if (picked.phone.isNotBlank()) backupFamilyPhone = picked.phone
                 onShowMessage(
-                    context.getString(
+                    resources.getString(
                         R.string.pick_contact_loaded_toast,
                         picked.name.ifBlank { picked.phone }
                     )
@@ -364,10 +364,10 @@ fun SetupWizardScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) {
                             Text(
-                                text = "Preview on verdict screen: " + if (familyName.isNotBlank()) {
-                                    "big buttons for \"WhatsApp ${familyName.trim()}\" and \"Text ${familyName.trim()}\"."
+                                text = if (familyName.isNotBlank()) {
+                                    stringResource(R.string.setup_preview_named, familyName.trim())
                                 } else {
-                                    "you can leave this blank and add someone anytime in Family & AI."
+                                    stringResource(R.string.setup_preview_blank)
                                 },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -425,7 +425,7 @@ fun SetupWizardScreen(
                                     )
                                 }
                                 Text(
-                                    text = "Detected phone language: $detectedLangName",
+                                    text = stringResource(R.string.settings_detected_language, detectedLangName),
                                     style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -437,7 +437,15 @@ fun SetupWizardScreen(
                                         FilterChip(
                                             selected = selectedLanguage == lang,
                                             onClick = { selectedLanguage = lang },
-                                            label = { Text(lang.displayName) },
+                                            label = {
+                                                Text(
+                                                    if (lang == VerdictLanguage.AUTO) {
+                                                        stringResource(R.string.lang_auto_phone)
+                                                    } else {
+                                                        lang.displayName
+                                                    }
+                                                )
+                                            },
                                             modifier = Modifier.testTag("setup_lang_${lang.code.lowercase()}")
                                         )
                                     }
@@ -478,7 +486,7 @@ fun SetupWizardScreen(
                                         FilterChip(
                                             selected = selectedRegion == preset,
                                             onClick = { selectedRegion = preset },
-                                            label = { Text(preset.displayName) },
+                                            label = { Text(stringResource(preset.displayNameRes())) },
                                             modifier = Modifier.testTag("setup_region_${preset.code.lowercase()}")
                                         )
                                     }
@@ -563,7 +571,21 @@ fun SetupWizardScreen(
                     Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
                 }
             } else {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = { step = 1 },
+                        shape = MaterialTheme.shapes.medium,
+                        modifier = Modifier
+                            .height(56.dp)
+                            .testTag("setup_back_button")
+                    ) {
+                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(stringResource(R.string.setup_back))
+                    }
                     Button(
                         onClick = {
                             onComplete(
@@ -572,13 +594,12 @@ fun SetupWizardScreen(
                                 backupFamilyName,
                                 backupFamilyPhone,
                                 selectedRegion,
-                                selectedLanguage,
-                                false
+                                selectedLanguage
                             )
                         },
                         shape = MaterialTheme.shapes.medium,
                         modifier = Modifier
-                            .fillMaxWidth()
+                            .weight(1f)
                             .height(56.dp)
                             .testTag("setup_finish_button")
                     ) {
@@ -588,44 +609,6 @@ fun SetupWizardScreen(
                             text = stringResource(R.string.setup_finish),
                             style = MaterialTheme.typography.titleMedium
                         )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp)
-                    ) {
-                        OutlinedButton(
-                            onClick = { step = 1 },
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier
-                                .height(50.dp)
-                                .testTag("setup_back_button")
-                        ) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text(stringResource(R.string.setup_back))
-                        }
-                        OutlinedButton(
-                            onClick = {
-                                onComplete(
-                                    familyName,
-                                    familyPhone,
-                                    backupFamilyName,
-                                    backupFamilyPhone,
-                                    selectedRegion,
-                                    selectedLanguage,
-                                    true
-                                )
-                            },
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier
-                                .weight(1f)
-                                .height(50.dp)
-                                .testTag("setup_finish_try_button")
-                        ) {
-                            Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
-                            Spacer(modifier = Modifier.width(6.dp))
-                            Text(stringResource(R.string.setup_finish_try))
-                        }
                     }
                 }
             }

@@ -61,15 +61,15 @@ object UrlUnshortener {
         if (!isPublicHttpUrl(current)) return null
 
         var hops = 0
-        repeat(MAX_HOPS) {
-            val nextUrl = fetchRedirectLocationOnly(current) ?: return@repeat
-            val resolvedNext = resolveRelativeLocation(current, nextUrl) ?: return@repeat
+        for (step in 0 until MAX_HOPS) {
+            val nextUrl = fetchRedirectLocationOnly(current) ?: break
+            val resolvedNext = resolveRelativeLocation(current, nextUrl) ?: break
             if (!isPublicHttpUrl(resolvedNext)) {
                 Log.w(TAG, "Blocked unsafe/private redirect target")
                 return if (hops > 0) UrlResolutionResult(rawUrl, current, hops) else null
             }
             if (resolvedNext == current) {
-                return@repeat
+                break
             }
             current = resolvedNext
             hops++
