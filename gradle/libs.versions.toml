@@ -1,4 +1,5 @@
 [versions]
+billingKtx = "7.1.1"
 agp = "9.1.1"
 coreKtx = "1.18.0"
 coreSplashscreen = "1.2.0"
@@ -48,6 +49,7 @@ playAppUpdate = "2.1.0"
 
 
 [libraries]
+android-billing-ktx = { group = "com.android.billingclient", name = "billing-ktx", version.ref = "billingKtx" }
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
